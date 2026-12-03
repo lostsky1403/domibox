@@ -29,7 +29,7 @@ Register Kontrol Dokumen ini memetakan seluruh dokumen terkendali (*controlled d
 | **GOV-01** | `docs/00-governance/project-charter.md` | Project Charter DomiBox Bootstrap | `PROPOSED` | 0.2 | 2026-12-03 | Orchestrator | Draft inisiasi awal bootstrap |
 | **GOV-02** | `docs/00-governance/documentation-standards.md` | Standar Dokumentasi, Metadata, & ID Canonical | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Shared contract seluruh fase |
 | **GOV-03** | `docs/00-governance/revision-and-approval-policy.md` | Kebijakan Revisi, Versi, & Persetujuan | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Prosedur kontrol perubahan |
-| **GOV-04** | `docs/00-governance/decision-log.md` | Log Keputusan Proyek (`DEC-*`) | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Mencatat DEC-001 s/d DEC-006 |
+| **GOV-04** | `docs/00-governance/decision-log.md` | Log Keputusan Proyek (`DEC-*`) | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Mencatat DEC-001 s/d DEC-008 |
 | **GOV-05** | `docs/00-governance/open-questions.md` | Register Pertanyaan Terbuka (`Q-*`) | `PROPOSED` | 0.2 | 2026-11-15 | Governance / Shared | Mencatat Q-001 s/d Q-006 |
 | **GOV-06** | `docs/00-governance/glossary.md` | Glosarium Istilah & Singkatan DomiBox | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Definisi istilah teknis dan domain |
 | **GOV-07** | `docs/00-governance/tool-capability-audit.md` | Audit Kemampuan Lingkungan, MCP, & Tooling | `PROPOSED` | 0.2 | 2026-11-15 | Orchestrator | Fakta terverifikasi pra-terbang |
@@ -69,10 +69,10 @@ Artefak berikut sudah ada di repo pada branch `docs/project-bootstrap` tetapi be
 | `docs/06-quality/README.md` | Scaffold penanda struktur 06-quality | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
 | `docs/07-operations/README.md` | Scaffold penanda struktur 07-operations | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
 | `docs/08-delivery/README.md` | Scaffold penanda struktur 08-delivery | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
-| `docs/08-delivery/bootstrap-status-report.md` | Laporan status bootstrap & verifikasi struktur | `PROPOSED` | 0.2 | 2026-12-03 | DeliveryDocs | Versi naik 0.1 → 0.2 pada housekeeping ini |
+| `docs/08-delivery/bootstrap-status-report.md` | Laporan status bootstrap & verifikasi struktur | `PROPOSED` | 0.3 | 2026-12-03 | DeliveryDocs | Versi naik 0.2 → 0.3 pada penamaan ini (DEC-006) |
 | `docs/08-delivery/jira-sync-map.json` | Peta sinkronisasi ID lokal ke kunci Jira DBX | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | JSON; 31 entri DBX-1..DBX-31, sync_status verified |
 | `docs/08-delivery/phase1-preflight-report.md` | Laporan preflight Phase 1 (DNS/VPS) | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Vonis PARTIALLY READY; lihat readiness-review 18 Nov |
-| `docs/08-delivery/phase1-readiness-review.md` | Review kesiapan Phase 1 | `PROPOSED` | 0.3 | 2026-12-03 | DeliveryDocs | Versi naik 0.2 → 0.3 pada housekeeping ini; Gate 3 pending |
+| `docs/08-delivery/phase1-readiness-review.md` | Review kesiapan Phase 1 | `PROPOSED` | 0.4 | 2026-12-03 | DeliveryDocs | Versi naik 0.3 → 0.4 pada penamaan ini (DEC-006, DEC-008); Gate 3 disetujui per DEC-008 |
 | `docs/08-delivery/recovery-state.md` | Status pemulihan/rekonsiliasi Jira & RTM | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | Bukti mentah recovery, bukan spesifikasi |
 | `docs/08-delivery/plans/phase1-poc-execution-plan.md` | Rencana eksekusi PoC Phase 1 | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Belum dieksekusi; seluruh item To Do |
 | `docs/08-delivery/milestones/README.md` | Penanda folder milestone | `SCAFFOLD` | 0.1 | 2026-12-03 | TBD | Dibuat pada housekeeping ini; belum ada artefak milestone |
@@ -124,4 +124,4 @@ Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–1
 | `0.1` | 2026-11-14 | Inisialisasi awal register kontrol dokumen untuk artefak Phase 1 & 2 beserta placeholder fase turunan. | Governance / Orchestrator |
 | `0.2` | 2026-11-15 | Rekonsiliasi lengkap seluruh artefak Fase 1 s/d 8: spesifikasi fungsional 01..07, diagram arsitektur, spesifikasi teknis, keamanan, kualitas, dan delivery backlog. | Governance / Orchestrator |
 | `0.3` | 2026-12-03 | Housekeeping index-sync: daftarkan 15 artefak yang ada tapi belum terdaftar (§2a), perbarui status jira-sync-map di §3; tanpa perubahan isi substantif. | leadbot/housekeeping-index-sync |
-| `0.4` | 2026-12-03 | Penamaan kanonikal DEC-006 (05-security-privacy, 11-release) + pencatatan Q-003/DEC-005; perbarui referensi path di indeks/register. | leadbot/naming-q003 |
+| `0.4` | 2026-12-03 | Penamaan kanonikal DEC-006 (05-security-privacy, 11-release) + pencatatan Q-003/DEC-005, Q-004/DEC-007, Gate 3/DEC-008; perbarui referensi path di indeks/register. | leadbot/naming-q003 |
