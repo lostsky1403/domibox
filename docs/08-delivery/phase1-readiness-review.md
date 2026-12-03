@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.2 | 2026-11-18 | OpenChamber/DeliveryDocs (live reconciliation) | `docs/08-delivery/bootstrap-status-report.md`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/recovery-state.md`<br>`docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/phase1-preflight-report.md`<br>`docs/08-delivery/plans/phase1-poc-execution-plan.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
+| PROPOSED | 0.3 | 2026-12-03 | OpenChamber/DeliveryDocs (live reconciliation) | `docs/08-delivery/bootstrap-status-report.md`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/recovery-state.md`<br>`docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/phase1-preflight-report.md`<br>`docs/08-delivery/plans/phase1-poc-execution-plan.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
 
 ---
 
@@ -19,7 +19,7 @@ Phase 1 (documentation bootstrap + Jira reconciliation) is materially complete a
 - Governance baseline: charter, standards, RACI, risk register, assumption log, open questions, communication plan, decision log, document control register, revision/approval policy, PRD template audit.
 - Product core: vision, value proposition, MVP scope, personas, stakeholder map, UX principles, IA/interaction spec, prototype notes.
 - Requirements: BRD, SRS, functional specs (7), NFR spec, security/privacy requirements, scope/change control, requirements assumptions register.
-- Architecture: overview, capacity planning, 12 ADRs, 5 C4/deployment diagrams, domain onboarding flow, email flow sequence, expiration/deletion flow, lifecycle state machine, network port matrix, failure mode analysis, tech evaluation matrix.
+- Architecture: overview, capacity planning, 12 ADRs, 9 diagrams (4 C4/component/deployment + 5 flow/state-machine/port-matrix: domain onboarding flow, email flow sequence, expiration/deletion flow, lifecycle state machine, network port matrix), failure mode analysis, tech evaluation matrix.
 - Technical: API spec + OpenAPI, data model, DB schema, deployment spec, error catalogue, mail flow spec, OTP extraction spec, Telegram bot spec.
 - Security/privacy: threat model (in `docs/05-security/`); `docs/05-security-privacy/` is a README scaffold.
 - Quality: test strategy (TC-001..TC-008 only `PROPOSED`).
@@ -29,7 +29,7 @@ Phase 1 (documentation bootstrap + Jira reconciliation) is materially complete a
 **Incomplete / open:**
 
 - `docs/05-security-privacy/` and `docs/10-release/` are README scaffolds only.
-- `docs/08-delivery/milestones/` is empty.
+- `docs/08-delivery/milestones/` contains only a README.md placeholder (added 2026-12-03 housekeeping); no milestone artifacts yet.
 - `docs/10-ux/` scaffold only.
 - `docs/05-security/` vs `docs/05-security-privacy/` ownership unresolved (duplicate/overlap noted).
 - `WATCHDOG.yml` has uncommitted local changes (excluded from all commits).
@@ -150,7 +150,7 @@ All items in `phase1-poc-execution-plan.md` are unexecuted:
 3. AC for DBX-16..DBX-31 written but not executed.
 4. Phase 1 PoC not run (DBX-25, DBX-26, DBX-21/29/30/31 all `To Do`).
 5. `docs/05-security-privacy/` and `docs/10-release/` are README scaffolds.
-6. `docs/08-delivery/milestones/` empty.
+6. `docs/08-delivery/milestones/` contains only a README.md placeholder; no milestone artifacts yet.
 7. OPS-001/OPS-004 story coverage unverified.
 8. Jira custom fields beyond SP/labels unaudited.
 9. `WATCHDOG.yml` uncommitted changes (owner decision pending) — working tree was clean at the 2026-11-18 preflight.

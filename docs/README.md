@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.2 | 2026-11-15 | omp-orchestrator/DocIndex | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
+| PROPOSED | 0.3 | 2026-12-03 | leadbot/housekeeping-index-sync | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
 
 ---
 
@@ -15,18 +15,22 @@ Dokumen ini merupakan indeks kanonikal (*Master Documentation Index*) untuk selu
 
 ```
 docs/
+├── TEMPLATE_PRD.md                    # Template PRD asli (PRD-01, dipertahankan verbatim)
+├── templates/                         # Arsip template PRD asli
+│   └── TEMPLATE_PRD.v1-original.md    # Arsip template PRD v1 original (DEC-002)
 ├── 00-governance/                     # Piagam, tata kelola, keputusan, & kontrol dokumen
 │   ├── project-charter.md             # Piagam proyek & sasaran strategis (GOAL-001..004)
 │   ├── documentation-standards.md     # Standar penamaan, metadata, & skema ID kanonikal
 │   ├── document-control-register.md   # Register kontrol versi & riwayat dokumen
-│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..003)
+│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..004)
 │   ├── open-questions.md              # Register pertanyaan terbuka & celah bukti (Q-001..006)
-│   ├── risk-register.md               # Register risiko proyek & teknis (RISK-001..007)
+│   ├── risk-register.md               # Register risiko proyek & teknis (RISK-001..009)
 │   ├── raci-matrix.md                 # Matriks akuntabilitas & peran pemangku kepentingan
 │   ├── communication-plan.md          # Rencana komunikasi berkala
 │   ├── revision-and-approval-policy.md# Kebijakan perubahan & persetujuan
 │   ├── glossary.md                    # Glosarium terminologi rekayasa email
 │   ├── tool-capability-audit.md       # Audit kapabilitas MCP & lingkungan eksekusi
+│   ├── assumption-log.md              # Log asumsi proyek terkonsolidasi (GOV-12)
 │   └── prd-template-audit.md          # Audit kesesuaian template PRD awal
 ├── 01-product/                        # Visi, cakupan, personas, & persyaratan produk
 │   ├── product-vision.md              # Visi produk & pilar nilai
@@ -85,14 +89,29 @@ docs/
 │   └── api/
 │       └── openapi.yaml               # Spesifikasi REST API OpenAPI 3.1.0
 ├── 05-security/                       # Pemodelan ancaman & kontrol mitigasi
+│   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 │   └── threat-model.md                # Pemodelan ancaman STRIDE & mitigasi SEC-*
+├── 05-security-privacy/               # Keamanan & privasi (scaffold; kepemilikan kanonikal pending)
+│   └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 ├── 06-quality/                        # Rencana & strategi pengujian
+│   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 │   └── test-strategy.md               # Master Test Plan & matriks kasus uji (TC-001..008)
 ├── 07-operations/                     # Strategi deployment & pengoperasian
+│   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 │   └── deployment-architecture.md     # Topologi Docker Compose & runbook operasional
 ├── 08-delivery/                       # Rencana rilis & pemetaan backlog Jira
-│   └── epic-catalogue.md              # 14 Epic kanonikal Jira (DBX) & katalog user story
-└── 09-research/                       # Dokumen riset primer & bukti empiris
+│   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
+│   ├── epic-catalogue.md              # 14 Epic kanonikal Jira (DBX) & katalog user story
+│   ├── bootstrap-status-report.md     # Laporan status bootstrap & verifikasi struktur
+│   ├── jira-sync-map.json             # Peta sinkronisasi ID lokal ke kunci Jira DBX (31 entri)
+│   ├── phase1-preflight-report.md     # Laporan preflight Phase 1 (DNS/VPS)
+│   ├── phase1-readiness-review.md     # Review kesiapan Phase 1 (Gate 3 pending)
+│   ├── recovery-state.md              # Status pemulihan/rekonsiliasi Jira & RTM
+│   ├── milestones/                    # Artefak milestone (saat ini hanya README penanda)
+│   │   └── README.md                  # Penanda folder milestone (SCAFFOLD)
+│   └── plans/
+│       └── phase1-poc-execution-plan.md # Rencana eksekusi PoC Phase 1
+├── 09-research/                       # Dokumen riset primer & bukti empiris
     ├── mail-infrastructure-feasibility.md # Riset kelayakan infrastruktur mail (F1-F6)
     ├── mail-infrastructure-suitability.md # Studi kelayakan engine email Stalwart
     ├── ux-pattern-research.md         # Riset pola antarmuka pengguna
@@ -101,6 +120,10 @@ docs/
     ├── security-controls-research.md  # Riset kontrol keamanan email self-hosted
     ├── problem-value-research.md      # Riset nilai masalah (placeholder gap Q-001)
     └── competitive-comparative-research.md # Riset kompetitor (placeholder gap Q-002)
+├── 10-release/                        # Rilis (scaffold; artefak rinci belum ada)
+│   └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
+└── 10-ux/                             # UX (scaffold; artefak rinci belum ada)
+    └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 ```
 
 ---
@@ -109,7 +132,7 @@ docs/
 
 | Wilayah / Kategori | Dokumen Kunci | Status | Catatan Validasi / Bukti |
 | --- | --- | :---: | --- |
-| **00 Governance** | `project-charter.md`, `documentation-standards.md` | `VERIFIED` | Fondasi tata kelola & standar metadata. |
+| **00 Governance** | `project-charter.md`, `documentation-standards.md`, `assumption-log.md` | `PROPOSED` | Fondasi tata kelola & standar metadata. Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: seluruh dokumen masih `PROPOSED` v0.1 dan Gate 3 belum lolos. |
 | **01 Product** | `prd/product-requirements-document.md`, `mvp-scope.md` | `PROPOSED` | Berpijak pada batasan terverifikasi VPS `vps-tencent3b`. |
 | **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*` | `PROPOSED` | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). |
 | **03 Architecture** | `architecture-overview.md`, `adr/ADR-001..012.md` | `PROPOSED` | Arsitektur modular monolith Fastify + Stalwart + PostgreSQL. |
@@ -117,5 +140,21 @@ docs/
 | **05 Security** | `threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. |
 | **06 Quality** | `test-strategy.md` | `PROPOSED` | Rencana pengujian piramida Vitest + Playwright (`TC-001..008`). |
 | **07 Operations** | `deployment-architecture.md` | `PROPOSED` | Topologi Docker Compose pada node VPS Tencent Cloud. |
-| **08 Delivery** | `epic-catalogue.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX. |
-| **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `VERIFIED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). |
+| **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 pending. |
+| **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: dua riset masih placeholder (Q-001/Q-002) dan ada klaim `NOT VERIFIED` di dalam dokumen. |
+| **Scaffold** | `05-security/README.md`, `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `10-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
+| **Template arsip** | `docs/templates/TEMPLATE_PRD.v1-original.md` | `PROPOSED` | Arsip template PRD asli dipertahankan per DEC-002; `docs/TEMPLATE_PRD.md` tetap kanonikal (PRD-01). |
+
+---
+
+## 4. Catatan Housekeeping (2026-12-03)
+
+Perubahan pada branch `docs/housekeeping-index-sync` (PR housekeeping, base `docs/project-bootstrap`):
+
+- Duplikat template PRD: `docs/00-governance/TEMPLATE_PRD.md` dan `docs/templates/TEMPLATE_PRD.backup.md` dihapus (identik SHA `ee9aacb7…` dengan `docs/TEMPLATE_PRD.md`). Arsip original dipertahankan di `docs/templates/TEMPLATE_PRD.v1-original.md` per DEC-002.
+- 16 file yang ada di repo tapi belum terindeks kini didaftarkan di peta §2 dan matriks §3 (termasuk 7 file `08-delivery/`, `assumption-log.md`, 7 scaffold README, dan arsip template).
+- Status `VERIFIED` pada Governance dan Research diturunkan menjadi `PROPOSED` (lihat catatan pada matriks §3).
+- Referensi rusak `../../07-arsitektur/std.md` di `mail-infrastructure-suitability.md` ditandai "referensi tidak ditemukan — perlu dikonfirmasi".
+- Hitungan diagram di `phase1-readiness-review.md` diperbaiki menjadi 9 file; rentang ID pada peta §2 diperbarui (DEC-001..004, RISK-001..009).
+- Folder `docs/08-delivery/milestones/` diberi `README.md` penanda (GitHub tidak menyimpan folder kosong); belum ada artefak milestone.
+- Tidak ada perubahan isi substantif PRD/SRS/NFR/SEC/ADR/OpenAPI, tidak ada open question yang ditutup, dan Gate 3 tidak berubah.

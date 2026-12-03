@@ -1,8 +1,8 @@
 # Document Control Register (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.1`  
-**Date:** `2026-11-14`  
+**Version:** `0.3`  
+**Date:** `2026-12-03`  
 **Owner:** `Governance / Orchestrator`  
 **Related Documents:**
 - `docs/00-governance/documentation-standards.md`
@@ -58,6 +58,30 @@ Register Kontrol Dokumen ini memetakan seluruh dokumen terkendali (*controlled d
 
 ---
 
+## 2a. Register Tambahan — Housekeeping 2026-12-03
+
+Artefak berikut sudah ada di repo pada branch `docs/project-bootstrap` tetapi belum terdaftar di §2. Didaftarkan di sini agar register = kenyataan repo. ID kanonikal baru tidak ditetapkan dalam housekeeping ini; penomoran diserahkan ke Governance sesuai `documentation-standards.md`. Dua file yang sudah terdaftar di §2 namun belum terindeks di `docs/README.md` — `docs/00-governance/assumption-log.md` (GOV-12) dan `docs/TEMPLATE_PRD.md` (PRD-01) — didaftarkan ke indeks pada perubahan yang sama.
+
+| Path Dokumen | Judul / Deskripsi Singkat | Status | Versi | Tanggal | Pemilik (Owner) | Bukti / Catatan |
+| :--- | :--- | :---: | :---: | :---: | :--- | :--- |
+| `docs/05-security/README.md` | Scaffold penanda struktur 05-security | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/05-security-privacy/README.md` | Scaffold penanda struktur 05-security-privacy | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja; kepemilikan kanonikal pending |
+| `docs/06-quality/README.md` | Scaffold penanda struktur 06-quality | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/07-operations/README.md` | Scaffold penanda struktur 07-operations | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/08-delivery/README.md` | Scaffold penanda struktur 08-delivery | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/08-delivery/bootstrap-status-report.md` | Laporan status bootstrap & verifikasi struktur | `PROPOSED` | 0.2 | 2026-12-03 | DeliveryDocs | Versi naik 0.1 → 0.2 pada housekeeping ini |
+| `docs/08-delivery/jira-sync-map.json` | Peta sinkronisasi ID lokal ke kunci Jira DBX | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | JSON; 31 entri DBX-1..DBX-31, sync_status verified |
+| `docs/08-delivery/phase1-preflight-report.md` | Laporan preflight Phase 1 (DNS/VPS) | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Vonis PARTIALLY READY; lihat readiness-review 18 Nov |
+| `docs/08-delivery/phase1-readiness-review.md` | Review kesiapan Phase 1 | `PROPOSED` | 0.3 | 2026-12-03 | DeliveryDocs | Versi naik 0.2 → 0.3 pada housekeeping ini; Gate 3 pending |
+| `docs/08-delivery/recovery-state.md` | Status pemulihan/rekonsiliasi Jira & RTM | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | Bukti mentah recovery, bukan spesifikasi |
+| `docs/08-delivery/plans/phase1-poc-execution-plan.md` | Rencana eksekusi PoC Phase 1 | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Belum dieksekusi; seluruh item To Do |
+| `docs/08-delivery/milestones/README.md` | Penanda folder milestone | `SCAFFOLD` | 0.1 | 2026-12-03 | TBD | Dibuat pada housekeeping ini; belum ada artefak milestone |
+| `docs/10-release/README.md` | Scaffold penanda struktur 10-release | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/10-ux/README.md` | Scaffold penanda struktur 10-ux | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
+| `docs/templates/TEMPLATE_PRD.v1-original.md` | Arsip template PRD asli v1 | `PROPOSED` | — | 2026-11-14 | Product | Dipertahankan per DEC-002; identik SHA `ee9aacb7…` dengan PRD-01 |
+
+---
+
 ## 3. Matriks Perencanaan Dokumen Fase Mendatang (Downstream Placeholders)
 
 Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–10). Register ini mencatat ekspektasi path dan pemilik untuk menjaga konsistensi penelusuran. Status diperbarui berdasarkan artefak yang sudah ada di disk (snapshot 2026-11-14).
@@ -89,7 +113,7 @@ Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–1
 | **07-Operations** | `docs/07-operations/deployment-guide.md` | Panduan Deployment & Konfigurasi VPS | `PLANNED` | Phase 7 |
 | **07-Operations** | `docs/07-operations/monitoring-runbook.md` | Runbook Pemantauan & Observabilitas | `PLANNED` | Phase 7 |
 | **08-Delivery** | `docs/08-delivery/epic-backlog.md` | Backlog 14 Epics, Stories, & Tasks Jira | `PLANNED` | Phase 8 |
-| **08-Delivery** | `docs/08-delivery/jira-sync-map.json` | Peta Sinkronisasi ID Lokal ke Kunci Jira DBX | `PLANNED` | Phase 12 |
+| **08-Delivery** | `docs/08-delivery/jira-sync-map.json` | Peta Sinkronisasi ID Lokal ke Kunci Jira DBX | `PROPOSED (created)` | Phase 12 |
 | **10-UX** | `docs/10-ux/information-architecture.md` | Arsitektur Informasi & Alur Pengguna | `PLANNED` | Phase 9 |
 
 ---
@@ -99,3 +123,4 @@ Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–1
 | :---: | :---: | :--- | :--- |
 | `0.1` | 2026-11-14 | Inisialisasi awal register kontrol dokumen untuk artefak Phase 1 & 2 beserta placeholder fase turunan. | Governance / Orchestrator |
 | `0.2` | 2026-11-15 | Rekonsiliasi lengkap seluruh artefak Fase 1 s/d 8: spesifikasi fungsional 01..07, diagram arsitektur, spesifikasi teknis, keamanan, kualitas, dan delivery backlog. | Governance / Orchestrator |
+| `0.3` | 2026-12-03 | Housekeeping index-sync: daftarkan 15 artefak yang ada tapi belum terdaftar (§2a), perbarui status jira-sync-map di §3; tanpa perubahan isi substantif. | leadbot/housekeeping-index-sync |
