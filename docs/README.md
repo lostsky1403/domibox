@@ -22,7 +22,7 @@ docs/
 │   ├── project-charter.md             # Piagam proyek & sasaran strategis (GOAL-001..004)
 │   ├── documentation-standards.md     # Standar penamaan, metadata, & skema ID kanonikal
 │   ├── document-control-register.md   # Register kontrol versi & riwayat dokumen
-│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..006)
+│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..008)
 │   ├── open-questions.md              # Register pertanyaan terbuka & celah bukti (Q-001..006)
 │   ├── risk-register.md               # Register risiko proyek & teknis (RISK-001..009)
 │   ├── raci-matrix.md                 # Matriks akuntabilitas & peran pemangku kepentingan
@@ -103,7 +103,7 @@ docs/
 │   ├── bootstrap-status-report.md     # Laporan status bootstrap & verifikasi struktur
 │   ├── jira-sync-map.json             # Peta sinkronisasi ID lokal ke kunci Jira DBX (31 entri)
 │   ├── phase1-preflight-report.md     # Laporan preflight Phase 1 (DNS/VPS)
-│   ├── phase1-readiness-review.md     # Review kesiapan Phase 1 (Gate 3 pending)
+│   ├── phase1-readiness-review.md     # Review kesiapan Phase 1 (Gate 3 disetujui per DEC-008)
 │   ├── recovery-state.md              # Status pemulihan/rekonsiliasi Jira & RTM
 │   ├── milestones/                    # Artefak milestone (saat ini hanya README penanda)
 │   │   └── README.md                  # Penanda folder milestone (SCAFFOLD)
@@ -130,7 +130,7 @@ docs/
 
 | Wilayah / Kategori | Dokumen Kunci | Status | Catatan Validasi / Bukti |
 | --- | --- | :---: | --- |
-| **00 Governance** | `project-charter.md`, `documentation-standards.md`, `assumption-log.md` | `PROPOSED` | Fondasi tata kelola & standar metadata. Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: seluruh dokumen masih `PROPOSED` v0.1 dan Gate 3 belum lolos. |
+| **00 Governance** | `project-charter.md`, `documentation-standards.md`, `assumption-log.md` | `PROPOSED` | Fondasi tata kelola & standar metadata. Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: seluruh dokumen masih `PROPOSED` v0.1. Gate 3 disetujui per DEC-008 (2026-12-03); persetujuan dokumen individual tetap menunggu. |
 | **01 Product** | `prd/product-requirements-document.md`, `mvp-scope.md` | `PROPOSED` | Berpijak pada batasan terverifikasi VPS `vps-tencent3b`. |
 | **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*` | `PROPOSED` | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). |
 | **03 Architecture** | `architecture-overview.md`, `adr/ADR-001..012.md` | `PROPOSED` | Arsitektur modular monolith Fastify + Stalwart + PostgreSQL. |
@@ -138,7 +138,7 @@ docs/
 | **05 Security & Privacy** | `docs/05-security-privacy/threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. Kanonikal per DEC-006. |
 | **06 Quality** | `test-strategy.md` | `PROPOSED` | Rencana pengujian piramida Vitest + Playwright (`TC-001..008`). |
 | **07 Operations** | `deployment-architecture.md` | `PROPOSED` | Topologi Docker Compose pada node VPS Tencent Cloud. |
-| **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 pending. |
+| **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 disetujui per DEC-008 (2026-12-03). |
 | **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: dua riset masih placeholder (Q-001/Q-002) dan ada klaim `NOT VERIFIED` di dalam dokumen. |
 | **Scaffold** | `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `11-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
 | **Template arsip** | `docs/templates/TEMPLATE_PRD.v1-original.md` | `PROPOSED` | Arsip template PRD asli dipertahankan per DEC-002; `docs/TEMPLATE_PRD.md` tetap kanonikal (PRD-01). |
@@ -165,4 +165,5 @@ Perubahan pada branch `docs/naming-q003` (PR penamaan, base `docs/project-bootst
 
 - DEC-005: Q-003 diputuskan owner (Fikri) — MVP DomiBox mencakup mailbox permanen DAN mailbox temporary. Q-003 ditutup di `docs/00-governance/open-questions.md`.
 - DEC-006: penamaan kanonikal — `docs/05-security-privacy/` (threat-model.md dipindahkan ke sana; `docs/05-security/` dihapus) dan `docs/10-release/` menjadi `docs/11-release/` (`docs/10-ux/` tetap 10).
-- Q-004 (model autentikasi MVP) masih terbuka; Gate 3 masih pending.
+- DEC-007: Q-004 diputuskan owner (Fikri) — Hybrid: temporary boleh anonim, permanen HARUS akun. Q-004 ditutup di `docs/00-governance/open-questions.md`.
+- DEC-008: Gate 3 disetujui owner (Fikri) — baseline arsitektur + produk PR #1 disetujui.
