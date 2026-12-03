@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.3 | 2026-12-03 | leadbot/housekeeping-index-sync | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
+| PROPOSED | 0.4 | 2026-12-03 | leadbot/naming-q003 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
 
 ---
 
@@ -22,7 +22,7 @@ docs/
 │   ├── project-charter.md             # Piagam proyek & sasaran strategis (GOAL-001..004)
 │   ├── documentation-standards.md     # Standar penamaan, metadata, & skema ID kanonikal
 │   ├── document-control-register.md   # Register kontrol versi & riwayat dokumen
-│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..004)
+│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..006)
 │   ├── open-questions.md              # Register pertanyaan terbuka & celah bukti (Q-001..006)
 │   ├── risk-register.md               # Register risiko proyek & teknis (RISK-001..009)
 │   ├── raci-matrix.md                 # Matriks akuntabilitas & peran pemangku kepentingan
@@ -88,11 +88,9 @@ docs/
 │   ├── error-catalogue.md             # Katalog kode kesalahan & standard envelope
 │   └── api/
 │       └── openapi.yaml               # Spesifikasi REST API OpenAPI 3.1.0
-├── 05-security/                       # Pemodelan ancaman & kontrol mitigasi
+├── 05-security-privacy/               # Keamanan & privasi (kanonikal per DEC-006)
 │   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 │   └── threat-model.md                # Pemodelan ancaman STRIDE & mitigasi SEC-*
-├── 05-security-privacy/               # Keamanan & privasi (scaffold; kepemilikan kanonikal pending)
-│   └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 ├── 06-quality/                        # Rencana & strategi pengujian
 │   ├── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 │   └── test-strategy.md               # Master Test Plan & matriks kasus uji (TC-001..008)
@@ -120,7 +118,7 @@ docs/
     ├── security-controls-research.md  # Riset kontrol keamanan email self-hosted
     ├── problem-value-research.md      # Riset nilai masalah (placeholder gap Q-001)
     └── competitive-comparative-research.md # Riset kompetitor (placeholder gap Q-002)
-├── 10-release/                        # Rilis (scaffold; artefak rinci belum ada)
+├── 11-release/                        # Rilis (scaffold; artefak rinci belum ada)
 │   └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 └── 10-ux/                             # UX (scaffold; artefak rinci belum ada)
     └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
@@ -137,12 +135,12 @@ docs/
 | **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*` | `PROPOSED` | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). |
 | **03 Architecture** | `architecture-overview.md`, `adr/ADR-001..012.md` | `PROPOSED` | Arsitektur modular monolith Fastify + Stalwart + PostgreSQL. |
 | **04 Technical** | `database-schema.md`, `api/openapi.yaml`, `error-catalogue.md` | `PROPOSED` | Skema relasional & kontrak antarmuka OpenAPI 3.1. |
-| **05 Security** | `threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. |
+| **05 Security & Privacy** | `docs/05-security-privacy/threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. Kanonikal per DEC-006. |
 | **06 Quality** | `test-strategy.md` | `PROPOSED` | Rencana pengujian piramida Vitest + Playwright (`TC-001..008`). |
 | **07 Operations** | `deployment-architecture.md` | `PROPOSED` | Topologi Docker Compose pada node VPS Tencent Cloud. |
 | **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 pending. |
 | **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: dua riset masih placeholder (Q-001/Q-002) dan ada klaim `NOT VERIFIED` di dalam dokumen. |
-| **Scaffold** | `05-security/README.md`, `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `10-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
+| **Scaffold** | `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `11-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
 | **Template arsip** | `docs/templates/TEMPLATE_PRD.v1-original.md` | `PROPOSED` | Arsip template PRD asli dipertahankan per DEC-002; `docs/TEMPLATE_PRD.md` tetap kanonikal (PRD-01). |
 
 ---
@@ -158,3 +156,13 @@ Perubahan pada branch `docs/housekeeping-index-sync` (PR housekeeping, base `doc
 - Hitungan diagram di `phase1-readiness-review.md` diperbaiki menjadi 9 file; rentang ID pada peta §2 diperbarui (DEC-001..004, RISK-001..009).
 - Folder `docs/08-delivery/milestones/` diberi `README.md` penanda (GitHub tidak menyimpan folder kosong); belum ada artefak milestone.
 - Tidak ada perubahan isi substantif PRD/SRS/NFR/SEC/ADR/OpenAPI, tidak ada open question yang ditutup, dan Gate 3 tidak berubah.
+
+---
+
+## 5. Catatan Penamaan & Q-003 (2026-12-03)
+
+Perubahan pada branch `docs/naming-q003` (PR penamaan, base `docs/project-bootstrap`):
+
+- DEC-005: Q-003 diputuskan owner (Fikri) — MVP DomiBox mencakup mailbox permanen DAN mailbox temporary. Q-003 ditutup di `docs/00-governance/open-questions.md`.
+- DEC-006: penamaan kanonikal — `docs/05-security-privacy/` (threat-model.md dipindahkan ke sana; `docs/05-security/` dihapus) dan `docs/10-release/` menjadi `docs/11-release/` (`docs/10-ux/` tetap 10).
+- Q-004 (model autentikasi MVP) masih terbuka; Gate 3 masih pending.
