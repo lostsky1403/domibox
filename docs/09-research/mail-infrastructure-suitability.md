@@ -8,7 +8,7 @@
 | **Versi** | `0.1` |
 | **Tanggal** | `2026-11-14` |
 | **Penulis** | `omp-orchestrator/riset-infrastruktur-mail` |
-| **Dokumen Terkait** | `../../07-arsitektur/std.md` (Survei Arsitektur DomiBox) |
+| **Dokumen Terkait** | Referensi tidak ditemukan — `../../07-arsitektur/std.md` (Survei Arsitektur DomiBox) tidak ada di repo; perlu dikonfirmasi. |
 
 ---
 
