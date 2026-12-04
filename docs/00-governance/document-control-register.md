@@ -1,8 +1,8 @@
 # Document Control Register (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.4`  
-**Date:** `2026-12-03`  
+**Version:** `0.5`  
+**Date:** `2026-12-04`  
 **Owner:** `Governance / Orchestrator`  
 **Related Documents:**
 - `docs/00-governance/documentation-standards.md`
@@ -29,8 +29,8 @@ Register Kontrol Dokumen ini memetakan seluruh dokumen terkendali (*controlled d
 | **GOV-01** | `docs/00-governance/project-charter.md` | Project Charter DomiBox Bootstrap | `PROPOSED` | 0.2 | 2026-12-03 | Orchestrator | Draft inisiasi awal bootstrap |
 | **GOV-02** | `docs/00-governance/documentation-standards.md` | Standar Dokumentasi, Metadata, & ID Canonical | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Shared contract seluruh fase |
 | **GOV-03** | `docs/00-governance/revision-and-approval-policy.md` | Kebijakan Revisi, Versi, & Persetujuan | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Prosedur kontrol perubahan |
-| **GOV-04** | `docs/00-governance/decision-log.md` | Log Keputusan Proyek (`DEC-*`) | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Mencatat DEC-001 s/d DEC-008 |
-| **GOV-05** | `docs/00-governance/open-questions.md` | Register Pertanyaan Terbuka (`Q-*`) | `PROPOSED` | 0.2 | 2026-11-15 | Governance / Shared | Mencatat Q-001 s/d Q-006 |
+| **GOV-04** | `docs/00-governance/decision-log.md` | Log Keputusan Proyek (`DEC-*`) | `PROPOSED` | 0.3 | 2026-12-04 | Governance | Mencatat DEC-001 s/d DEC-009 |
+| **GOV-05** | `docs/00-governance/open-questions.md` | Register Pertanyaan Terbuka (`Q-*`) | `PROPOSED` | 0.3 | 2026-12-04 | Governance / Shared | Mencatat Q-001 s/d Q-006; Q-002 ditutup per DEC-009 |
 | **GOV-06** | `docs/00-governance/glossary.md` | Glosarium Istilah & Singkatan DomiBox | `PROPOSED` | 0.2 | 2026-11-15 | Governance | Definisi istilah teknis dan domain |
 | **GOV-07** | `docs/00-governance/tool-capability-audit.md` | Audit Kemampuan Lingkungan, MCP, & Tooling | `PROPOSED` | 0.2 | 2026-11-15 | Orchestrator | Fakta terverifikasi pra-terbang |
 | **GOV-08** | `docs/00-governance/prd-template-audit.md` | Audit Template PRD Asli vs Standar | `PROPOSED` | 0.2 | 2026-11-15 | Product Governance | Evaluasi GAP template PRD |
@@ -53,7 +53,7 @@ Register Kontrol Dokumen ini memetakan seluruh dokumen terkendali (*controlled d
 | **RES-01** | `docs/09-research/mail-infrastructure-suitability.md` | Riset Kelayakan Infrastruktur Email | `PROPOSED` | 0.2 | 2026-11-15 | Research | Terverifikasi: sumber sesi didekode |
 | **RES-02** | `docs/09-research/ux-pattern-benchmark.md` | Riset UX Pattern & Benchmark Mailbox | `PROPOSED` | 0.2 | 2026-11-15 | Research | Terverifikasi: rekonstruksi sesi |
 | **RES-03** | `docs/09-research/problem-value-research.md` | Riset Nilai Masalah Pengguna (Placeholder) | `PROPOSED` | 0.2 | 2026-11-15 | Research | Bukti asli belum ditemukan (`Q-001`) |
-| **RES-04** | `docs/09-research/competitive-comparative-research.md`| Riset Komparasi Kompetitif (Placeholder) | `PROPOSED` | 0.2 | 2026-11-15 | Research | Bukti asli belum ditemukan (`Q-002`) |
+| **RES-04** | `docs/09-research/competitive-comparative-research.md`| Riset Komparasi Kompetitif | `PROPOSED` | 1.0 | 2026-12-04 | Research | Matriks 9 kompetitor bersumber; Q-002 ditutup per DEC-009 |
 | **DOC-IDX**| `docs/README.md` | Indeks Navigasi & Peta Dokumentasi Master | `PROPOSED` | 0.2 | 2026-11-15 | Orchestrator | Snapshot progres bootstrap |
 
 ---
@@ -125,3 +125,4 @@ Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–1
 | `0.2` | 2026-11-15 | Rekonsiliasi lengkap seluruh artefak Fase 1 s/d 8: spesifikasi fungsional 01..07, diagram arsitektur, spesifikasi teknis, keamanan, kualitas, dan delivery backlog. | Governance / Orchestrator |
 | `0.3` | 2026-12-03 | Housekeeping index-sync: daftarkan 15 artefak yang ada tapi belum terdaftar (§2a), perbarui status jira-sync-map di §3; tanpa perubahan isi substantif. | leadbot/housekeeping-index-sync |
 | `0.4` | 2026-12-03 | Penamaan kanonikal DEC-006 (05-security-privacy, 11-release) + pencatatan Q-003/DEC-005, Q-004/DEC-007, Gate 3/DEC-008; perbarui referensi path di indeks/register. | leadbot/naming-q003 |
+| `0.5` | 2026-12-04 | Riset kompetitor Q-002: competitive-comparative-research.md v0.1 → v1.0 (DEC-009), Q-002 ditutup; perbarui indeks (v0.5) dan register RES-04/GOV-04/GOV-05. | leadbot/research-q002 |
