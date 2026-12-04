@@ -1,7 +1,7 @@
 # Document Control Register (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.5`  
+**Version:** `0.6`  
 **Date:** `2026-12-04`  
 **Owner:** `Governance / Orchestrator`  
 **Related Documents:**
@@ -71,7 +71,7 @@ Artefak berikut sudah ada di repo pada branch `docs/project-bootstrap` tetapi be
 | `docs/08-delivery/README.md` | Scaffold penanda struktur 08-delivery | `SCAFFOLD` | 0.1 | 2026-11-15 | TBD | Penanda struktur saja, bukan isi final |
 | `docs/08-delivery/bootstrap-status-report.md` | Laporan status bootstrap & verifikasi struktur | `PROPOSED` | 0.3 | 2026-12-03 | DeliveryDocs | Versi naik 0.2 → 0.3 pada penamaan ini (DEC-006) |
 | `docs/08-delivery/jira-sync-map.json` | Peta sinkronisasi ID lokal ke kunci Jira DBX | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | JSON; 31 entri DBX-1..DBX-31, sync_status verified |
-| `docs/08-delivery/phase1-preflight-report.md` | Laporan preflight Phase 1 (DNS/VPS) | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Vonis PARTIALLY READY; lihat readiness-review 18 Nov |
+| `docs/08-delivery/phase1-preflight-report.md` | Laporan preflight Phase 1 (DNS/VPS) | `PROPOSED` | — | 2026-12-04 | DeliveryDocs | Re-check 2026-12-04 (§14): vonis 18 Nov tetap berlaku (VPS up, DNS tidak berubah); SSH/Docker belum dicek ulang; PoC tetap NO-GO sampai approval §7 |
 | `docs/08-delivery/phase1-readiness-review.md` | Review kesiapan Phase 1 | `PROPOSED` | 0.4 | 2026-12-03 | DeliveryDocs | Versi naik 0.3 → 0.4 pada penamaan ini (DEC-006, DEC-008); Gate 3 disetujui per DEC-008 |
 | `docs/08-delivery/recovery-state.md` | Status pemulihan/rekonsiliasi Jira & RTM | `PROPOSED` | — | 2026-11-15 | DeliveryDocs | Bukti mentah recovery, bukan spesifikasi |
 | `docs/08-delivery/plans/phase1-poc-execution-plan.md` | Rencana eksekusi PoC Phase 1 | `PROPOSED` | — | 2026-11-16 | DeliveryDocs | Belum dieksekusi; seluruh item To Do |
@@ -126,3 +126,4 @@ Dokumen-dokumen berikut dijadwalkan untuk disusun pada fase turunan (Phase 3–1
 | `0.3` | 2026-12-03 | Housekeeping index-sync: daftarkan 15 artefak yang ada tapi belum terdaftar (§2a), perbarui status jira-sync-map di §3; tanpa perubahan isi substantif. | leadbot/housekeeping-index-sync |
 | `0.4` | 2026-12-03 | Penamaan kanonikal DEC-006 (05-security-privacy, 11-release) + pencatatan Q-003/DEC-005, Q-004/DEC-007, Gate 3/DEC-008; perbarui referensi path di indeks/register. | leadbot/naming-q003 |
 | `0.5` | 2026-12-04 | Riset kompetitor Q-002: competitive-comparative-research.md v0.1 → v1.0 (DEC-009), Q-002 ditutup; perbarui indeks (v0.5) dan register RES-04/GOV-04/GOV-05. | leadbot/research-q002 |
+| `0.6` | 2026-12-04 | Re-check preflight VPS+DNS 2026-12-04: addendum §14 di phase1-preflight-report.md (VPS up, DNS tidak berubah, SSH/Docker belum dicek ulang; PoC tetap NO-GO); perbarui indeks (v0.6) dan register §2a. | leadbot/preflight-recheck-20261204 |

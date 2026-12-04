@@ -1,6 +1,7 @@
 # Phase 1 PoC Preflight Report — DomiBox
 
 **Date:** 2026-11-18 (live VPS reconciliation)
+**Addendum:** 2026-12-04 (re-check dari VM; lihat §14 — isi 2026-11-18 di bawah tidak diubah)
 **Status:** READY FOR CONTROLLED POC — **CONDITIONAL / APPROVAL-GATED**
 **Scope:** READ-ONLY infrastructure verification. No deployment, no firewall/Security Group/DNS changes, no container or Caddy modification was performed in this assignment.
 
@@ -241,6 +242,74 @@ TCP 443 -> OPEN
 **DNS (DoH, 2026-11-18):** MX/A/AAAA/TXT apex → NOERROR no answer; NS → Cloudflare pair; `_dmarc`, `default._domainkey`, `mail.` → NXDOMAIN.
 
 **Prior baseline preserved:** 2026-11-16T08:35:20Z DNS raw responses and the OMP SSH timeout log are retained in version history; they are not deleted, only superseded.
+
+---
+
+---
+
+## 14. Addendum — Re-check 2026-12-04 (`VERIFIED` / `NOT VERIFIED`)
+
+**Observation time:** 2026-12-04 19:39–19:45 WIB (12:39–12:45 UTC). **Method:** read-only checks from the leadbot VM. **Scope:** re-check the 2026-11-18 verdict against the 2026-11-16 snapshot it superseded. No deployment, no firewall/Security Group/DNS changes, no container started, no credentials used, no SSH login attempted. The 18 Nov body above (§1–§13) is NOT changed — history stays intact.
+
+**Verdict:** the 2026-11-18 report remains valid for everything re-checkable from this VM; the 2026-11-16 `PARTIALLY READY` assessment is expired. **VPS is UP; DNS is unchanged from the 18 Nov baseline.** The SSH/Docker evidence from 18 Nov could NOT be re-verified from this VM (no SSH access is installed here) — it stays "reported 18 Nov, not re-verified", not refuted. **PoC Stalwart remains NO-GO until the §7 approvals in `infra/poc/stalwart/README.md` are recorded by the owner.**
+
+### 14a. DNS `sintaksis.biz.id` — unchanged from 18 Nov (`VERIFIED`)
+
+**Method:** DNS-over-HTTPS to `https://dns.google/resolve` (answered by Cloudflare nameservers, SOA serial `2420598291`), queried 2026-12-04 19:40 WIB.
+
+| Record / name | 2026-12-04 (current) | 2026-11-18 | Delta |
+| --- | --- | --- | --- |
+| A `sintaksis.biz.id` | NOERROR, no answer (none) | none | unchanged |
+| AAAA `sintaksis.biz.id` | NOERROR, no answer (none) | none | unchanged |
+| MX `sintaksis.biz.id` | NOERROR, no answer (none) | none | unchanged |
+| TXT `sintaksis.biz.id` (SPF) | NOERROR, no answer (none) | none | unchanged |
+| NS `sintaksis.biz.id` | `dylan.ns.cloudflare.com`, `kristina.ns.cloudflare.com` | same | unchanged |
+| TXT `_dmarc.sintaksis.biz.id` (DMARC) | NXDOMAIN | NXDOMAIN | unchanged |
+| TXT `default._domainkey.sintaksis.biz.id` (DKIM) | NXDOMAIN | NXDOMAIN | unchanged |
+| A `mail.sintaksis.biz.id` | NXDOMAIN | not queried on 18 Nov (NXDOMAIN on 16 Nov baseline) | none (still absent) |
+
+The zone is still clean — no MX, no apex A/AAAA, no SPF, no DMARC, no DKIM, no `mail` host. All mail records remain approval-gated (§9/§10).
+
+### 14b. VPS `vps-tencent3b` — UP, proven from two paths (`VERIFIED`)
+
+| Path | Method | Result |
+| --- | --- | --- |
+| Public IP `43.153.206.84` via egress proxy | `curl -s -i --max-time 15 http://43.153.206.84/` | `HTTP/1.1 301 Moved Permanently`, `Location: https://43.153.206.84/`, live `Date: Fri, 04 Dec 2026 12:42:00 GMT` |
+| Tailnet IP `100.100.156.69` via tunnel proxy | `curl -s -i --max-time 20 http://100.100.156.69/` | `HTTP/1.1 301 Moved Permanently`, `Location: https://100.100.156.69/`, live `Date: Fri, 04 Dec 2026 12:42:01 GMT` |
+
+Two independent paths, identical answers, live timestamps → the same live host answers port 80 on both addresses. `tailscale status` confirms the VPS (`vm-0-4-ubuntu`, `100.100.156.69`) is on the tailnet. No `Server` header was present, so the server identity (Caddy v2.11.9 per 18 Nov) is NOT re-confirmed by this check — only "live HTTP server + http→https redirect".
+
+### 14c. What could NOT be verified from this VM (`NOT VERIFIED`)
+
+| Item | Why | Status |
+| --- | --- | --- |
+| SSH port 22 | No `~/.ssh/config`, no `known_hosts` entry for this VPS — no SSH access is installed in this VM, so no login was attempted. A TCP probe via tunnel proxy returned CONNECT 200 but no SSH banner within 12 s, which proves neither open nor closed. | `NOT VERIFIED` |
+| HTTPS port 443 | `curl -sk` reaches the proxy (CONNECT 200, TLSv1.3) but the presented certificate is the egress proxy's MITM certificate, then `Empty reply from server`. Consistent with Caddy closing a connection without a known SNI, but indistinguishable from "443 down" from here. | `NOT VERIFIED` |
+| SMTP port 25 (inbound, external) | Outbound SMTP banner reads are disabled in this runtime; no active authorized listener exists to test against. | `NOT VERIFIED` |
+| Docker 29.9.3 / Compose v5.7.0, port 25 free on host, disk 48 GB, processes | All require SSH; SSH is unavailable from this VM. | `NOT VERIFIED` — "reported 18 Nov, not re-verified" (not refuted) |
+| Port 8080 | No HTTP service is expected there (PoC uses 8080 loopback-only); not tested via proxy. | `NOT VERIFIED` |
+
+Re-verifying the SSH-dependent claims requires the owner's terminal/laptop (as on 18 Nov) or SSH access installed for this VM.
+
+### 14d. Method note — `nc` and local `dig` from this VM are NOT trustworthy
+
+- **`nc -vz` is fake in this sandbox:** it reported "succeeded" for EVERY port (22, 25, 80, 443, 8080) — including a random port 59999 and unroutable TEST-NET addresses `203.0.113.1:22` and `192.0.2.1:80`. The sandbox intercepts all outbound TCP connects and answers SYN-ACK locally. All direct `nc` results were discarded; reachability evidence above uses real protocol exchange via proxy (curl) only.
+- **Local `dig` is not trustworthy either:** the local resolver (`198.19.0.1`) answered A `sintaksis.biz.id` → `198.18.221.152` (CGNAT range, `aa` flag from a recursive resolver, TTL 15 s) and REFUSED for MX/TXT/NS — a sandbox resolver artifact, not real DNS. `dig @1.1.1.1` / `@8.8.8.8` produced no output (inconclusive). All DNS conclusions in this addendum use DoH (§14a), not local `dig`.
+
+### 14e. Reconciliation 16 Nov vs 18 Nov
+
+| Claim | 16 Nov | 18 Nov | Today (4 Dec) |
+| --- | --- | --- | --- |
+| VPS up / SSH works | BLOCKED — SSH timeout 19.28 s (OMP env) | UP — SSH succeeded from the owner's local terminal; the 16 Nov timeout was environmental, not a VPS fault | **18 Nov stands as far as re-checkable:** VPS UP (HTTP 80 live from two paths). SSH not re-verifiable from this VM (no access). No evidence the VPS was ever down. |
+| Docker 29.9.3, port 25 free, disk 48 GB | Not checked (blocked by SSH) | VERIFIED via SSH | **Not re-verifiable** from this VM (no SSH). Not refuted — only not re-checked. |
+| DNS: no MX/A/TXT/DMARC, Cloudflare | Verified | Verified, unchanged | **Confirmed identical** (DoH): no MX/A/AAAA/SPF/DMARC/DKIM, `mail.` NXDOMAIN, same Cloudflare NS. |
+| Port 25 external | (not reported) | FILTERED/TIMEOUT from OpenChamber network | **Not verifiable** from this VM (SMTP blocked in runtime; `nc` meaningless). |
+
+**Conclusion:** the 18 Nov report supersedes 16 Nov and still holds today for everything re-checkable from this VM (VPS up, DNS unchanged). Its SSH-dependent part (Docker, host port 25, disk, processes) is "reported, not re-verified" — not "proven wrong". Closing that gap needs a check from the owner's terminal/laptop or SSH access installed for this VM.
+
+### 14f. PoC blockers — unchanged
+
+PoC Stalwart remains **NO-GO**. Not because the VPS is down (it is up), but because every §7 gate in `infra/poc/stalwart/README.md` is still closed and needs the owner: version pin (v1.1.1 vs ADR-002 v1.0.3), Stage A deploy authorization, skipping self-signed TLS verification, Tencent SG + UFW TCP/25, DNS mail records, host bind `0.0.0.0`, and independent-vantage evidence for external tests. **Nothing in this addendum approves any of those items.**
 
 ---
 
