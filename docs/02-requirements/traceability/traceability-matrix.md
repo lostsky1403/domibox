@@ -1,7 +1,7 @@
 # Requirements Traceability Matrix (RTM)
 
 **Status:** `SYNCED`  
-**Version:** `0.3`  
+**Version:** `0.4`  
 **Date:** `2026-12-04`  
 **Owner:** `Requirements Lead / Orchestrator (ReqTrace)`  
 - `docs/00-governance/project-charter.md`
@@ -73,7 +73,7 @@ Tabel berikut memetakan keterlacakan dari Kebutuhan Tingkat Tinggi hingga Ekseku
 
 | Kebutuhan / Modul | Risiko Terkait (`RISK-*`) | Pertanyaan Terbuka (`Q-*`) | Keputusan Tata Kelola (`DEC-*`) | Status Mitigasi |
 | --- | --- | --- | --- | --- |
-| `BR-001` / `DOM-001` | `RISK-001` (Kelemahan bukti riset) | `Q-001`, `Q-002` | `DEC-003` | Menandai asumsi dan celah bukti riset secara transparan |
+| `BR-001` / `DOM-001` | `RISK-001` (Kelemahan bukti riset) | `Q-001` Open (problem-value research masih menunggu masukan owner), `Q-002` Closed (DEC-009: riset kompetitor v1.0 selesai 2026-12-04, matriks 9 kompetitor bersumber) | `DEC-003`, `DEC-009` | Menandai asumsi dan celah bukti riset secara transparan |
 | `MBX-001`, `MBX-002` | `RISK-004` (Penyalahgunaan mailbox sementara / spam abuse) | `Q-003` Closed (DEC-005: MVP mencakup mailbox permanen DAN temporary) | `DEC-001`, `DEC-005` | Batasan MVP dirumuskan per DEC-005 (2026-12-03): MVP mencakup mailbox permanen DAN temporary |
 | `INB-001`, `OTP-001` | `RISK-005` (Injeksi kode jahat via email HTML/XSS) | `Q-004` Closed (DEC-007: Hybrid — temporary boleh anonim, permanen HARUS akun) | `DEC-001`, `DEC-007` | Spesifikasi sanitasi HTML ketat dan rendering terisolasi |
 | `BOT-001`, `WEB-001` | `RISK-006` (Kebocoran data pesan via saluran notifikasi pihak ketiga) | `Q-004` Closed (DEC-007: Hybrid — temporary boleh anonim, permanen HARUS akun) | `DEC-001`, `DEC-007` | Membatasi payload notifikasi (hanya OTP/ringkasan) dan token pairing |
