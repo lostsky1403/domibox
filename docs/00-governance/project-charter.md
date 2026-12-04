@@ -1,8 +1,8 @@
 # Project Charter (DomiBox Documentation & Delivery Bootstrap)
 
 **Status:** `PROPOSED`  
-**Version:** `0.1`  
-**Date:** `2026-11-14`  
+**Version:** `0.2`  
+**Date:** `2026-12-03`  
 **Owner:** `Orchestrator`  
 **Sponsors/Approvers:** `TBD (not verified)`  
 
@@ -43,7 +43,7 @@ DomiBox is planned as a platform/product involving temporary and permanent mailb
 ## 6. Assumptions (Current)
 | ID | Assumption | Evidence Status | Impact |
 | --- | --- | --- | --- |
-| A-001 | DomiBox includes temporary and permanent mailbox use cases | ASSUMPTION | Drives scope decomposition and requirements |
+| A-001 | DomiBox includes temporary and permanent mailbox use cases | Decided per DEC-005 (2026-12-03) | Drives scope decomposition and requirements |
 | A-002 | DBX Jira project is the correct delivery target | PROPOSED (prior context) | Required for Phase 12; must re-verify |
 | A-003 | Documentation-first bootstrap is acceptable before implementation | ASSUMPTION | Enables planning and traceability baseline |
 
@@ -64,7 +64,7 @@ DomiBox is planned as a platform/product involving temporary and permanent mailb
 | --- | --- | --- | --- |
 | M0 | Preflight/tool audit/research materialization start | In Progress | Phase 0-2 artifacts |
 | M1 | Governance + product/requirements/architecture baseline drafted | Pending | Docs under `docs/00`-`docs/03` |
-| M2 | Technical/security/quality/ops/delivery/UX drafts complete | Pending | Docs under `docs/04`-`docs/10` |
+| M2 | Technical/security/quality/ops/delivery/UX drafts complete | Pending | Docs under `docs/04`-`docs/11` |
 | M3 | Review fixes + GitHub/Jira sync attempts + final audit report | Pending | Phase 10-13 outputs |
 
 ## 10. Approval (Pending)
