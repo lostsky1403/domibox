@@ -1,8 +1,8 @@
 # Decision Log (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.2`  
-**Date:** `2026-12-03`  
+**Version:** `0.3`  
+**Date:** `2026-12-04`  
 **Owner:** `Governance / Orchestrator`  
 
 ## Purpose
@@ -19,6 +19,8 @@ Track key project/documentation decisions, rationale, alternatives, and impacts.
 | DEC-006 | 2026-12-03 | Kanonikal: `docs/05-security-privacy/` (threat-model.md pindah ke sana, `docs/05-security/` dihapus); `docs/10-ux/` tetap 10, `docs/10-release/` menjadi `docs/11-release/` | Duplikasi folder keamanan dan penomoran dobel 10; charter §5 sudah menunjuk 05-security-privacy | Pertahankan 05-security; pertahankan 05-security-privacy; hapus 10-release; renumber 11-release | Mengikuti rekomendasi yang disetujui owner; satu folder kanonikal per domain menghilangkan ambiguitas pencarian | Semua referensi path diperbarui (indeks, DCR, ADR-009, readiness-review, status report) | APPROVED (owner) | `docs/README.md`, `docs/00-governance/document-control-register.md` |
 | DEC-007 | 2026-12-03 | Model autentikasi MVP: Hybrid — mailbox temporary boleh anonim, mailbox permanen HARUS akun | Q-004: model autentikasi/identitas MVP (anonymous, account-based, hybrid) | Anonymous penuh; account-based penuh; hybrid | Keputusan owner (Fikri) 2026-12-03 | ADRs, FR/SEC/NFR, API design, data model; Q-004 ditutup | APPROVED (owner) | `docs/00-governance/open-questions.md` (Q-004) |
 | DEC-008 | 2026-12-03 | Gate 3: baseline arsitektur + produk PR #1 disetujui owner | PR #1 menyatakan baseline NOT APPROVED, Gate 3 pending owner review | Setujui baseline; tolak baseline; tunda | Keputusan owner (Fikri) 2026-12-03 | Menghapus blocker Gate 3; dokumen individual tetap PROPOSED sampai disetujui formal; ADR-001..012, nilai yang diusulkan, dan gate PoC lainnya tetap terbuka | APPROVED (owner) | `docs/08-delivery/phase1-readiness-review.md` |
+
+| DEC-009 | 2026-12-04 | Q-002 ditutup: riset kompetitor lengkap menggantikan placeholder (matriks 9 kompetitor bersumber, matriks harga USD snapshot 2026-12-04, analisis diferensiasi) | Q-002: temuan terverifikasi untuk Competitive-Comparative Research; placeholder v0.1 dibuat per DEC-003 | Biarkan placeholder; riset tanpa sumber | Riset bersumber dari dokumentasi resmi vendor + perbandingan sekunder yang diverifikasi silang, dengan label confidence dan daftar konflik/yang tidak ditemukan | `docs/09-research/competitive-comparative-research.md` v1.0; Q-002 ditutup; Q-001 tetap terbuka | APPROVED (research) | `docs/09-research/competitive-comparative-research.md`, `docs/00-governance/open-questions.md` (Q-002) |
 
 ## Update Rules
 - Append new decisions; do not rewrite history except factual corrections (note correction in a new row or revision note).
