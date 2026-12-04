@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.4 | 2026-12-03 | leadbot/naming-q003 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
+| PROPOSED | 0.5 | 2026-12-04 | leadbot/research-q002 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
 
 ---
 
@@ -22,7 +22,7 @@ docs/
 │   ├── project-charter.md             # Piagam proyek & sasaran strategis (GOAL-001..004)
 │   ├── documentation-standards.md     # Standar penamaan, metadata, & skema ID kanonikal
 │   ├── document-control-register.md   # Register kontrol versi & riwayat dokumen
-│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..008)
+│   ├── decision-log.md                # Log keputusan tata kelola (DEC-001..009)
 │   ├── open-questions.md              # Register pertanyaan terbuka & celah bukti (Q-001..006)
 │   ├── risk-register.md               # Register risiko proyek & teknis (RISK-001..009)
 │   ├── raci-matrix.md                 # Matriks akuntabilitas & peran pemangku kepentingan
@@ -117,7 +117,7 @@ docs/
     ├── tech-stack-evaluation.md       # Evaluasi tumpukan teknologi backend/frontend
     ├── security-controls-research.md  # Riset kontrol keamanan email self-hosted
     ├── problem-value-research.md      # Riset nilai masalah (placeholder gap Q-001)
-    └── competitive-comparative-research.md # Riset kompetitor (placeholder gap Q-002)
+    └── competitive-comparative-research.md # Riset kompetitor (matriks 9 kompetitor bersumber; Q-002 ditutup per DEC-009)
 ├── 11-release/                        # Rilis (scaffold; artefak rinci belum ada)
 │   └── README.md                      # Scaffold penanda struktur (SCAFFOLD)
 └── 10-ux/                             # UX (scaffold; artefak rinci belum ada)
@@ -139,7 +139,7 @@ docs/
 | **06 Quality** | `test-strategy.md` | `PROPOSED` | Rencana pengujian piramida Vitest + Playwright (`TC-001..008`). |
 | **07 Operations** | `deployment-architecture.md` | `PROPOSED` | Topologi Docker Compose pada node VPS Tencent Cloud. |
 | **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 disetujui per DEC-008 (2026-12-03). |
-| **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: dua riset masih placeholder (Q-001/Q-002) dan ada klaim `NOT VERIFIED` di dalam dokumen. |
+| **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: satu riset masih placeholder (Q-001); Q-002 selesai 2026-12-04 (matriks 9 kompetitor, DEC-009). Ada klaim `NOT VERIFIED` di dalam dokumen. |
 | **Scaffold** | `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `11-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
 | **Template arsip** | `docs/templates/TEMPLATE_PRD.v1-original.md` | `PROPOSED` | Arsip template PRD asli dipertahankan per DEC-002; `docs/TEMPLATE_PRD.md` tetap kanonikal (PRD-01). |
 
@@ -167,3 +167,12 @@ Perubahan pada branch `docs/naming-q003` (PR penamaan, base `docs/project-bootst
 - DEC-006: penamaan kanonikal — `docs/05-security-privacy/` (threat-model.md dipindahkan ke sana; `docs/05-security/` dihapus) dan `docs/10-release/` menjadi `docs/11-release/` (`docs/10-ux/` tetap 10).
 - DEC-007: Q-004 diputuskan owner (Fikri) — Hybrid: temporary boleh anonim, permanen HARUS akun. Q-004 ditutup di `docs/00-governance/open-questions.md`.
 - DEC-008: Gate 3 disetujui owner (Fikri) — baseline arsitektur + produk PR #1 disetujui.
+
+---
+
+## 6. Catatan Riset Kompetitor Q-002 (2026-12-04)
+
+Perubahan pada branch `docs/research-competitive-q002` (PR riset Q-002, base `main`):
+
+- `docs/09-research/competitive-comparative-research.md` v0.1 → v1.0: placeholder diganti riset lengkap — matriks 9 kompetitor (1secmail, mail.tm, temp-mail.org, temp-mail.io, Guerrilla Mail, SimpleLogin, addy.io, Firefox Relay, DuckDuckGo Email Protection), matriks harga USD snapshot 2026-12-04, analisis diferensiasi, dan daftar konflik/yang tidak ditemukan. Q-002 ditutup per DEC-009; Q-001 tetap terbuka.
+- Tidak ada perubahan FR yang diusulkan dari riset ini; tiga pola (deactivate/reactivate, catch-all + auto-create regex, kategori/filter) dicatat sebagai kandidat Fase 2.
