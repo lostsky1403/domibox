@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.6 | 2026-12-04 | leadbot/preflight-recheck-20261204 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
+| PROPOSED | 0.7 | 2026-12-04 | leadbot/readme-rtm-sync-20261204 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
 
 ---
 
@@ -132,7 +132,7 @@ docs/
 | --- | --- | :---: | --- |
 | **00 Governance** | `project-charter.md`, `documentation-standards.md`, `assumption-log.md` | `PROPOSED` | Fondasi tata kelola & standar metadata. Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: seluruh dokumen masih `PROPOSED` v0.1. Gate 3 disetujui per DEC-008 (2026-12-03); persetujuan dokumen individual tetap menunggu. |
 | **01 Product** | `prd/product-requirements-document.md`, `mvp-scope.md` | `PROPOSED` | Berpijak pada batasan terverifikasi VPS `vps-tencent3b`. |
-| **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*` | `PROPOSED` | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). |
+| **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*`, `traceability/traceability-matrix.md` | `PROPOSED` (RTM `SYNCED` v0.4) | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). RTM `SYNCED` v0.4 (2026-12-04): sinkron DEC-005/DEC-007 (PR #6) + BR-001 split Q-001/Q-002 (PR #7); dokumen lain di baris ini tetap `PROPOSED`. |
 | **03 Architecture** | `architecture-overview.md`, `adr/ADR-001..012.md` | `PROPOSED` | Arsitektur modular monolith Fastify + Stalwart + PostgreSQL. |
 | **04 Technical** | `database-schema.md`, `api/openapi.yaml`, `error-catalogue.md` | `PROPOSED` | Skema relasional & kontrak antarmuka OpenAPI 3.1. |
 | **05 Security & Privacy** | `docs/05-security-privacy/threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. Kanonikal per DEC-006. |
@@ -187,3 +187,12 @@ Perubahan pada branch `docs/preflight-recheck-20261204` (PR re-check preflight, 
 - Bukti SSH/Docker 18 Nov (Docker 29.9.3, port 25 bebas di host, disk) tidak dapat diverifikasi ulang dari VM ini (tanpa akses SSH) — statusnya "dilaporkan 18 Nov, belum dicek ulang", bukan dibantah. Port 443, 22, dan 25 eksternal juga tidak dapat diverifikasi dari VM ini.
 - Catatan metode: `nc -vz` dan `dig` lokal dari VM ini tidak dapat dipercaya (nc palsu semua port sukses; dig jawab CGNAT) — bukti memakai DoH + curl lewat proxy.
 - PoC Stalwart tetap NO-GO sampai approval §7 dicatat owner; tidak ada item §7 yang disetujui addendum ini.
+
+---
+
+## 8. Catatan Status RTM (2026-12-04)
+
+Perubahan pada branch `docs/readme-rtm-sync-20261204` (PR perbaikan README §3, base `main`):
+
+- Baris matriks §3 wilayah 02 Requirements diperbaiki: `traceability/traceability-matrix.md` ditambahkan ke daftar dokumen dan RTM dinyatakan `SYNCED` v0.4 (2026-12-04) — sinkron DEC-005/DEC-007 (PR #6) + BR-001 split Q-001/Q-002 (PR #7); dokumen lain di baris itu tetap `PROPOSED`.
+- Tidak ada perubahan isi substantif dokumen lain; tidak ada DEC baru, tidak ada open question yang ditutup.
