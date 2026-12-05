@@ -147,6 +147,15 @@ Executing any of this requires owner authorization recorded first.
 
 **Go/No-Go:** local preparation and the fail-closed harness are complete; Stage A and Stage B are **NO-GO until the corresponding approvals above are recorded and executed in separate authorized tasks**.
 
+### Approval record — 2026-12-05
+
+- **Disetujui oleh owner (Fikri), 2026-12-05 17:03 WIB.**
+- **Stage A (item 1–4): DISETUJUI** — pin `stalwartlabs/stalwart:v1.1.1`, deploy stack `domibox-poc` terisolasi loopback-only, skip verifikasi TLS self-signed (`--insecure-smtp-tls`), teardown reversibel.
+- **Stage B (item 5–9): DISETUJUI dengan syarat** — eksekusi Stage B hanya setelah Stage A lolos; item 8 (`POC_SMTP_HOST_IP=0.0.0.0`) hanya setelah item 5–7 dieksekusi (Tencent SG TCP/25, UFW `allow 25/tcp`, DNS Cloudflare A/MX/SPF/DMARC/DKIM `mail.sintaksis.biz.id`); item 9 (bukti independen tes eksternal) tetap wajib.
+- **Tetap butuh persetujuan terpisah:** hapus data (`down -v`) — tidak dicakup approval ini.
+- **Tetap tidak diizinkan di sini:** reverse-proxy Caddy untuk Stalwart HTTPS/JMAP.
+- **Catatan:** approval ini hanya mencatat persetujuan owner. Eksekusi Stage A dan Stage B dilakukan di tugas terpisah yang diotorisasi, bukan di tugas ini; tidak ada perubahan SG/DNS/UFW yang dibuat di sini.
+
 ---
 
 ## 8. References
