@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.1 | 2026-11-15 | omp-orchestrator/ReqCore | `docs/00-governance/project-charter.md`<br>`docs/00-governance/documentation-standards.md`<br>`docs/00-governance/open-questions.md`<br>`docs/00-governance/decision-log.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
+| PROPOSED | 0.2 | 2026-12-07 | omp-orchestrator/ReqCore | `docs/00-governance/project-charter.md`<br>`docs/00-governance/documentation-standards.md`<br>`docs/00-governance/open-questions.md`<br>`docs/00-governance/decision-log.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
 
 ---
 
@@ -71,8 +71,8 @@ Merujuk pada keputusan arsitektur dan penentuan batasan cakupan `docs/01-product
 
 ### 4.2 Analisis Kesenjangan Bukti (Evidence Gaps & Assumptions)
 Sesuai ketetapan tata kelola `DEC-003`:
-- **`Q-001` (Problem-Value Research Gap):** Angka metrik konversi dan pain point bisnis kuantitatif ditandai sebagai `ASSUMPTION` / `PROPOSED` karena dokumen sumber primer `docs/09-research/problem-value-research.md` berstatus placeholder gap.
-- **`Q-002` (Competitive Benchmark Gap):** Perbandingan matriks fitur kompetitor komersial pada `docs/09-research/competitive-comparative-research.md` merupakan estimasi terstruktur yang memerlukan validasi empiris lanjutan.
+- **`Q-001` (Problem-Value Research — ditutup 2026-12-07, DEC-010):** `docs/09-research/problem-value-research.md` v1.0 berbasis atestasi owner (7 Des 2026). Angka metrik konversi dan pain point bisnis kuantitatif tetap ditandai sebagai `ASSUMPTION` / `PROPOSED` karena belum terukur.
+- **`Q-002` (Competitive Benchmark — ditutup 2026-12-04, DEC-009):** Matriks fitur kompetitor pada `docs/09-research/competitive-comparative-research.md` v1.0 bersumber (dokumentasi resmi vendor + perbandingan sekunder terverifikasi silang). Catatan konflik dan item yang tidak ditemukan tetap tercatat di dokumen riset.
 
 ---
 

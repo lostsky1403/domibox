@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.1 | 2026-11-14 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/01-product/stakeholder-map.md`<br>`docs/09-research/ux-pattern-benchmark.md` |
+| PROPOSED | 0.2 | 2026-12-07 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/01-product/stakeholder-map.md`<br>`docs/09-research/ux-pattern-benchmark.md` |
 
 ---
 
@@ -10,7 +10,7 @@
 
 Dokumen ini mendefinisikan persona pengguna arketipal (*archetypal personas*) dan segmentasi pengguna untuk platform **DomiBox**. Segmentasi mencakup spektrum pengguna dari kebutuhan mailbox sementara (*disposable mail*), mailbox permanen (*persistent aliases*), peran administrator sistem (*single-owner/sysadmin*), hingga operator penanganan penyalahgunaan (*abuse-ops*).
 
-Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disusun berdasarkan **analisis kebutuhan teknis dan pola perilaku yang diobservasi (*evidence-labeled: ASSUMPTION / PROPOSED*)**, mengingat riset primer kuantitatif pengguna belum dilakukan secara langsung (merujuk pada celah riset `Q-001` dalam `docs/09-research/problem-value-research.md`).
+Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disusun berdasarkan **analisis kebutuhan teknis dan pola perilaku yang diobservasi (*evidence-labeled: ASSUMPTION / PROPOSED*)**, mengingat riset primer kuantitatif pengguna belum dilakukan secara langsung. `Q-001` ditutup 2026-12-07 melalui atestasi owner (DEC-010, `docs/09-research/problem-value-research.md` v1.0); tiga persona selain Budi tetap `PROPOSED`/`ASSUMPTION` karena belum tervalidasi.
 
 ---
 
@@ -20,7 +20,7 @@ Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disus
 | --- | --- | --- | --- | --- | --- |
 | **SEG-1: Developer & QA Engineer** | Uji coba pendaftaran aplikasi, pengujian alur verifikasi email otomatis, ekstraksi cepat OTP saat testing. | Web Dashboard, REST API (Fase 2), Telegram Bot | Sangat Sering (Harian / Tiap Sesi Uji) | Tinggi (Advanced) | `PROPOSED` |
 | **SEG-2: Privacy-Conscious Power User** | Registrasi forum/buletin/SaaS baru tanpa mengekspos email utama; pemantauan kebocoran data. | Telegram Bot (Notifikasi Instan), Web Dashboard | Berkala (Beberapa kali per minggu) | Menengah ke Tinggi | `ASSUMPTION` |
-| **SEG-3: Single-Owner & Platform Admin** | Manajemen domain DNS, pemantauan log SMTP inbound, alokasi kuota, audit keamanan dan rotasi rahasia. | Web Dashboard (Admin Panel), SSH Console, Docker CLI | Harian hingga Mingguan | Sangat Tinggi (Sysadmin / DevOps) | `VERIFIED` (Struktur Kepemilikan Privat) |
+| **SEG-3: Single-Owner & Platform Admin** | Manajemen domain DNS, pemantauan log SMTP inbound, alokasi kuota, audit keamanan dan rotasi rahasia. | Web Dashboard (Admin Panel), SSH Console, Docker CLI | Harian hingga Mingguan | Sangat Tinggi (Sysadmin / DevOps) | `VERIFIED` (Struktur Kepemilikan Privat; kebutuhan multi-domain & buat/ganti email cepat diatestasikan owner 2026-12-07, DEC-010) |
 | **SEG-4: Abuse & Security Operator** | Penanganan bounce email, mitigasi serangan flood/spam inbound, peninjauan log penolakan pesan (`RCPT TO reject`). | Log Viewer, Alerting Channel, Web Dashboard | Insidental (Saat Anomali / Audit) | Sangat Tinggi (SecOps) | `PROPOSED` |
 
 ---
@@ -68,7 +68,7 @@ Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disus
 - **Perilaku Penggunaan DomiBox:**
   - Menggunakan Web Dashboard untuk membuat mailbox dengan TTL panjang (misal: 7 hari atau permanen) (`MBX-001`, `MBX-002`).
   - Mengaktifkan fitur sanitasi HTML DomiBox yang menonaktifkan rendering gambar eksternal dan tracking beacon (`SEC-005`).
-- **Status Bukti:** `ASSUMPTION` (Menunggu pengayaan riset masalah `Q-001`).
+- **Status Bukti:** `ASSUMPTION` (Q-001 ditutup 2026-12-07 via atestasi owner; persona ini tetap belum tervalidasi).
 
 ---
 
@@ -82,6 +82,7 @@ Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disus
   1. Memastikan infrastruktur email masuk stabil dengan konsumsi RAM rendah (< 500 MB) pada VPS 2 vCPU / 3.6 GiB RAM.
   2. Memantau kesehatan server, log verifikasi domain (`DOM-001`), dan eksekusi auto-purge mailbox kedaluwarsa (`OPS-001`).
   3. Menjamin server email miliknya tidak disalahgunakan menjadi open relay atau target spam flood.
+  4. Membuat atau mengganti alamat email di banyak domain miliknya dengan cepat dan sederhana.
 - **Frustrasi Utama (Pains):**
   - Mengelola Postfix/Dovecot manual yang rentan rusak saat pembaruan paket Linux.
   - Hambatan jaringan cloud (seperti blokir outbound port 25 oleh Tencent Cloud).
@@ -90,7 +91,9 @@ Sesuai dengan `docs/00-governance/documentation-standards.md`, persona ini disus
   - Mengatur konfigurasi variabel lingkungan dan rahasia via file `.env` terproteksi.
   - Memverifikasi status DNS MX via dashboard sebelum mengaktifkan domain.
   - Menginspeksi log audit sistem secara berkala melalui UI admin.
-- **Status Bukti:** `VERIFIED` (Tervalidasi langsung melalui batas arsitektur VPS dan Piagam Proyek `docs/00-governance/project-charter.md`).
+- **Status Bukti:** `VERIFIED` (Kebutuhan: atestasi owner 2026-12-07, DEC-010 — pemilik banyak domain, ingin mailbox cepat, simpel, lengkap, cepat ganti-ganti/buat email. Struktur kepemilikan: tervalidasi melalui batas arsitektur VPS dan Piagam Proyek `docs/00-governance/project-charter.md`).
+
+> Ambisi pasca-MVP (atestasi owner 2026-12-07): orang lain/organisasi lain dapat memakai DomiBox di kemudian hari — bukan cakupan MVP; persona pengguna eksternal tetap belum tervalidasi (SEG-1 `PROPOSED`, SEG-2 `ASSUMPTION`, SEG-4 `PROPOSED`).
 
 ---
 
