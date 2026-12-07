@@ -13,7 +13,7 @@ These files prepare the **minimum executable assets** for a controlled Stalwart 
 Never done by this repo or its scripts:
 
 - Deploying or starting Stalwart on the VPS.
-- Changing UFW, Tencent Security Groups or Cloudflare DNS.
+- Changing UFW, Tencent Lighthouse firewall or Cloudflare DNS.
 - Editing/restarting host Caddy (systemd service, v2.11.9) on host ports 80/443.
 - Touching the unrelated `rustfs` container, its volumes or `rustfs_default` network.
 - Creating production mail accounts or committing credentials.
@@ -75,7 +75,7 @@ Every run writes `reports/<run-id>/report.json` with Test ID, description, preco
 
 1. **No host port collision.** Caddy owns host 80/443; the Compose file never publishes them. The container's internal 443 listener is harmless because it is in the container network namespace.
 2. **Private management.** Setup wizard and JMAP/admin are published only on `127.0.0.1:8080`. Access from the workstation via `ssh -L 8080:127.0.0.1:8080 vps-tencent3b`. Never expose this on `0.0.0.0`.
-3. **SMTP listener.** Port 25 published on loopback by default (`POC_SMTP_HOST_IP=127.0.0.1`). Setting it to `0.0.0.0` is `REQUIRES OWNER APPROVAL` and must follow Tencent SG + UFW changes.
+3. **SMTP listener.** Port 25 published on loopback by default (`POC_SMTP_HOST_IP=127.0.0.1`). Setting it to `0.0.0.0` is `REQUIRES OWNER APPROVAL` and must follow Tencent Lighthouse firewall + UFW changes.
 4. **Dedicated resources.** Project/network/volumes/container are all named `domibox-poc*`. Never join `rustfs_default` or any shared network.
 5. **RocksDB, no PostgreSQL.** Adequate for single-node PoC; ~2.3 GiB RAM and 48 GB disk are available on the host.
 6. **Manual DNS, no ACME automation.** The wizard must select Manual DNS management and disable automatic certificate acquisition, because port 443 is Caddy's and no DNS records are authorized. Expect a self-signed `localhost` certificate until TLS is deliberately arranged.
@@ -109,22 +109,22 @@ Executing any of this requires owner authorization recorded first.
 **Performed locally (2026-11-18):**
 
 - `docker compose version` → v2.38.2-desktop.1 available; `docker compose -f docker-compose.yml config --quiet` → exit 0.
-- `bash -n` on all shell scripts → exit 0 (via the real Git Bash at `C:\Program Files\Git\bin\bash.exe`; the `bash` on PATH is a broken WSL shim).
+- `bash -n` on all shell scripts → exit 0 (via the real Git Bash at `C:\\Program Files\\Git\\bin\\bash.exe`; the `bash` on PATH is a broken WSL shim).
 - `python scripts/test_poc_runner.py` → **27/27 mocked tests pass**; no network, Docker or VPS involved.
 - `bash scripts/validate.sh` → Compose parse, exact v1.1.1 pin, `domibox-poc` isolation, loopback bind, port-collision review, JSON validity, no secret-like assignments, no `REPLACE_WITH_*` placeholders, Python compile, self-tests.
 - `bash scripts/smoke-test.sh` (STATIC) → `overall=NOT_EXECUTED`, `live_functional_test=false`; no network calls.
 
 **Stage A (authorized private PoC, 2026-11-18):** the real LOCAL run passed end-to-end (session, domain/account/alias management, STARTTLS, delivery/retrieval, cleanup). Findings and measurements: `evidence/stage-a-summary.md`; sanitized raw report: `evidence/stage-a-local-report.json`. Live Stalwart differed from the mocks in three ways, now corrected in the runner: session discovery is `/.well-known/jmap`, management `Foo/get` returns `list`, and `urn:stalwart:jmap` is advertised under `accountCapabilities`.
 
-**Stage B (authorized public inbound test, 2026-11-18):** **BLOCKED at Gate 1** — the supplied Tencent credentials authenticate but enumerate zero CVM instances and Security Groups, so the target Security Group for `ins-f6b2sjfy` cannot be safely identified. No UFW, Security Group, DNS or listener change was made. Baseline and requirements: `evidence/stage-b-blocked.md`.
+**Stage B (authorized public inbound test, 2026-11-18):** **BLOCKED at Gate 1** — the supplied Tencent credentials authenticate but enumerate zero CVM instances and Security Groups, so the target Security Group for `ins-f6b2sjfy` cannot be safely identified. No UFW, firewall, DNS or listener change was made. Baseline and requirements: `evidence/stage-b-blocked.md`. **Correction (2026-12-07):** the VPS is a Tencent **Lighthouse** instance (`Ubuntu-afW4`, 2 vCPU / 4 GB / 60 GB, public IP `43.153.206.84`, expires 2027-02-05) — not CVM. The 18 Nov search looked in the wrong product; there is no CVM Security Group for this host. Port 25 is opened via the per-instance Lighthouse firewall (instance → Firewall tab).
 
 **Still not performed:** external port-25 test, public DNS/firewall changes, or any Stage B action. Those remain `NOT VERIFIED` / `NOT EXECUTED`.
 
 ### Two-stage live handoff (NOT authorized by this repository)
 
-**Stage A — private live PoC** (separate authorization required): deploy `stalwartlabs/stalwart:v1.1.1` using only the `domibox-poc` Compose project; keep SMTP at `127.0.0.1:25` and management at `127.0.0.1:8080`; access management through `ssh -L 8080:127.0.0.1:8080 vps-tencent3b`; use throwaway admin/test identities; run the LOCAL mode with `--starttls --insecure-smtp-tls` against the self-signed PoC certificate; verify real management/mail APIs; measure memory, CPU and disk; preserve Caddy, rustfs, n8n and all other workloads; make **no** Cloudflare, UFW or Security Group changes; stop reversibly with `scripts/rollback.sh stop` when finished.
+**Stage A — private live PoC** (separate authorization required): deploy `stalwartlabs/stalwart:v1.1.1` using only the `domibox-poc` Compose project; keep SMTP at `127.0.0.1:25` and management at `127.0.0.1:8080`; access management through `ssh -L 8080:127.0.0.1:8080 vps-tencent3b`; use throwaway admin/test identities; run the LOCAL mode with `--starttls --insecure-smtp-tls` against the self-signed PoC certificate; verify real management/mail APIs; measure memory, CPU and disk; preserve Caddy, rustfs, n8n and all other workloads; make **no** Cloudflare, UFW or Lighthouse firewall changes; stop reversibly with `scripts/rollback.sh stop` when finished.
 
-**Stage B — public inbound SMTP** (separate authorization after Stage A passes): Tencent SG + UFW allow inbound TCP/25; publish the SMTP listener; add the approved Cloudflare MX/A/TXT records; run the EXTERNAL mode from a proven independent vantage; capture evidence. Stage A and Stage B must not be combined into one unreviewed deployment.
+**Stage B — public inbound SMTP** (separate authorization after Stage A passes): Tencent Lighthouse firewall + UFW allow inbound TCP/25; publish the SMTP listener; add the approved Cloudflare MX/A/TXT records; run the EXTERNAL mode from a proven independent vantage; capture evidence. Stage A and Stage B must not be combined into one unreviewed deployment.
 
 ---
 
@@ -137,7 +137,7 @@ Executing any of this requires owner authorization recorded first.
 4. Authorize reversible teardown; data destruction (`down -v`) separately, with ownership check.
 
 **Stage B (public inbound, only after Stage A):**
-5. Tencent Security Group inbound TCP/25 for `ins-f6b2sjfy`.
+5. Tencent Lighthouse firewall inbound TCP/25 for instance `Ubuntu-afW4` (per-instance firewall: instance → Firewall tab).
 6. UFW `allow 25/tcp` (currently not allowed per owner evidence).
 7. Cloudflare A `mail.sintaksis.biz.id` → `43.153.206.84`, MX → mail (10), SPF, DMARC, DKIM — DNS Only. **Not changed in this task.**
 8. Host bind `POC_SMTP_HOST_IP=0.0.0.0` only after items 5–7.
@@ -151,10 +151,11 @@ Executing any of this requires owner authorization recorded first.
 
 - **Disetujui oleh owner (Fikri), 2026-12-05 17:03 WIB.**
 - **Stage A (item 1–4): DISETUJUI** — pin `stalwartlabs/stalwart:v1.1.1`, deploy stack `domibox-poc` terisolasi loopback-only, skip verifikasi TLS self-signed (`--insecure-smtp-tls`), teardown reversibel.
-- **Stage B (item 5–9): DISETUJUI dengan syarat** — eksekusi Stage B hanya setelah Stage A lolos; item 8 (`POC_SMTP_HOST_IP=0.0.0.0`) hanya setelah item 5–7 dieksekusi (Tencent SG TCP/25, UFW `allow 25/tcp`, DNS Cloudflare A/MX/SPF/DMARC/DKIM `mail.sintaksis.biz.id`); item 9 (bukti independen tes eksternal) tetap wajib.
+- **Stage B (item 5–9): DISETUJUI dengan syarat** — eksekusi Stage B hanya setelah Stage A lolos; item 8 (`POC_SMTP_HOST_IP=0.0.0.0`) hanya setelah item 5–7 dieksekusi (firewall Lighthouse TCP/25, UFW `allow 25/tcp`, DNS Cloudflare A/MX/SPF/DMARC/DKIM `mail.sintaksis.biz.id`); item 9 (bukti independen tes eksternal) tetap wajib.
 - **Tetap butuh persetujuan terpisah:** hapus data (`down -v`) — tidak dicakup approval ini.
 - **Tetap tidak diizinkan di sini:** reverse-proxy Caddy untuk Stalwart HTTPS/JMAP.
-- **Catatan:** approval ini hanya mencatat persetujuan owner. Eksekusi Stage A dan Stage B dilakukan di tugas terpisah yang diotorisasi, bukan di tugas ini; tidak ada perubahan SG/DNS/UFW yang dibuat di sini.
+- **Koreksi 2026-12-07:** item 5 yang tertulis "Tencent SG" sebenarnya firewall per-instance **Lighthouse** — VPS ini instance Lighthouse `Ubuntu-afW4`, bukan CVM. Isi persetujuan tidak berubah; hanya nama mekanismenya yang dikoreksi.
+- **Catatan:** approval ini hanya mencatat persetujuan owner. Eksekusi Stage A dan Stage B dilakukan di tugas terpisah yang diotorisasi, bukan di tugas ini; tidak ada perubahan firewall/DNS/UFW yang dibuat di sini.
 
 ---
 
