@@ -1,7 +1,7 @@
 # Tool Capability Audit (DomiBox Bootstrap Session)
 
 **Status:** `PROPOSED`  
-**Version:** `0.2`  
+**Version:** `0.3`  
 **Date:** `2026-12-07`  
 **Owner:** `Orchestrator`  
 
@@ -31,9 +31,9 @@ Record the actual execution environment, tool availability, and external system 
 
 ## 4. External Integrations
 ### 4.1 GitHub
-- **Repo access (MCP):** Not verified / no authenticated context in this run.
-- **gh CLI auth:** Not authenticated; repo operations requiring auth may be blocked or require user action.
-- **Planned handling:** Prepare local repo/PR assets; document blockers if push/PR cannot be executed without auth.
+- **Repo access (MCP):** Verified 2026-12-07 — akun `lostsky1403`, repo `lostsky1403/domibox`: PR #11 (merge `47e66d79`, 13:35) dan PR #12 (merge `84ead65b`, 14:47) dibuat + di-merge lewat GitHub MCP (branch, push file, PR, merge).
+- **gh CLI auth:** Not authenticated (`gh auth status` -> not logged in, terverifikasi 2026-12-07 14:56); tidak relevan — bukan jalur kerja, repo operations jalan lewat MCP.
+- **Outcome (2026-12-07):** push/PR creation via MCP terbukti jalan (PR #11, PR #12). Satu pengecualian: MCP tidak punya tool hapus branch (49 tool, terverifikasi 2026-12-07) — hapus branch tetap lewat device browser (Chrome laptop Fikri, sudah login GitHub).
 
 ### 4.2 Jira
 - **Cloud/site:** `fikrichaerul.atlassian.net` (cloudId `f68721b3-e3c7-4a13-aaf9-527700a11dfc`) — verified live 2026-12-07 via `custom.atlassian-jira` (OAuth 2.0 3LO, scope `read:jira-work`, resource-level grant).
@@ -48,15 +48,15 @@ Record the actual execution environment, tool availability, and external system 
 | File ops | `read`, `write`, `edit`, `glob`, `grep`, `bash` | Available |
 | Planning/delegation | `task`, `todo`, `wait` | Available |
 | Research/web | `web_search` (where needed) | Available |
-| GitHub MCP | issue/PR/repo tools (availability depends on auth/permissions) | Partially verified |
+| GitHub MCP | issue/PR/repo tools (branch, push file, PR, merge) | Verified 2026-12-07 (PR #11, PR #12) — kecuali hapus branch (tidak ada tool) |
 | Jira MCP | search/get/create/update/transition tools | Available (execution to verify) |
 | Diagram/rendering | Mermaid markdown authoring; rendering not separately verified | Text generation available |
 
 ## 6. Constraints & Risk Notes
 - No existing git history in workspace; bootstrap commits/remote setup must be performed carefully (Phase 11).
 - Missing verified sources for two research documents; downstream docs must mark assumptions and trace to placeholders.
-- `gh` unauthenticated may block remote push/PR creation; record actual outcome in Phase 11.
+- ~~`gh` unauthenticated may block remote push/PR creation; record actual outcome in Phase 11.~~ **Resolved 2026-12-07 (DEC-012):** `gh` CLI memang tidak login, tetapi push/PR creation jalan lewat GitHub MCP (PR #11 merge `47e66d79`, PR #12 merge `84ead65b`). `gh` bukan jalur kerja.
 - Jira operations must be idempotent: search-before-create, no duplicate epics/stories/tasks.
 
 ## 7. Audit Conclusion
-Environment is sufficient for full documentation scaffold generation and local artifact production. External publish/sync steps (GitHub push/PR, Jira board configuration specifics) are feasible in tooling but contingent on verified auth/permissions at execution time; all outcomes must be recorded truthfully in final report.
+Environment is sufficient for full documentation scaffold generation and local artifact production. GitHub push/PR via MCP verified 2026-12-07 (PR #11, PR #12); branch deletion remains device-browser-only (no MCP tool). Jira board configuration specifics remain contingent on verified auth/permissions at Phase 12 execution time; all outcomes must be recorded truthfully in final report.
