@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.1 | 2026-11-14 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/00-governance/open-questions.md`<br>`docs/00-governance/decision-log.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
+| PROPOSED | 0.2 | 2026-12-07 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/00-governance/open-questions.md`<br>`docs/00-governance/decision-log.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
 
 ---
 
@@ -45,8 +45,8 @@ Filosofi rilis MVP DomiBox bertumpu pada tiga prinsip utama:
 | ID Fitur Tertunda | Nama Fitur / Modul | Alasan Penundaan ke Fase 2 / Rilis Berikutnya | Tergantung Pada |
 | --- | --- | --- | --- |
 | **OOS-OUT-01** | **Pengiriman Email Keluar (Outbound SMTP):** Kemampuan mengirim atau membalas email ke server luar via port 25/465/587. | Port 25 outbound diblokir oleh Tencent Cloud (`F1`); memerlukan prosedur unblock berbelit atau relay SMTP eksternal berbayar; risiko reputasi IP spam. | Penyelesaian `OQ-SMTP-OUT-001` / Persetujuan Owner |
-| **OOS-MUL-02** | **Multi-Tenancy Komersial Publik:** Pendaftaran mandiri publik, sistem kuota per organisasi, dan isolasi tenant tingkat enterprise. | Menambah kompleksitas arsitektur secara signifikan; risiko abuse spam publik sangat tinggi; target rilis MVP adalah privat single-owner (`A-REQ-001`). | Keputusan Strategis Pasca-MVP |
-| **OOS-BIL-03** | **Sistem Pembayaran & Billing (Subscription):** Integrasi payment gateway (Stripe/Midtrans), invoice, dan paket langganan berbayar. | Platform MVP berstatus self-hosted non-komersial untuk penggunaan mandiri. | Model Bisnis Komersial (TBD) |
+| **OOS-MUL-02** | **Multi-Tenancy Komersial Publik:** Pendaftaran mandiri publik, sistem kuota per organisasi, dan isolasi tenant tingkat enterprise. | Menambah kompleksitas arsitektur secara signifikan; risiko abuse spam publik sangat tinggi; target rilis MVP adalah privat single-owner (`A-REQ-001`). Atestasi owner 2026-12-07 (DEC-010) mengonfirmasi pemakaian oleh orang/organisasi lain sebagai ambisi pasca-MVP — tetap di luar cakupan MVP. | Keputusan Strategis Pasca-MVP |
+| **OOS-BIL-03** | **Sistem Pembayaran & Billing (Subscription):** Integrasi payment gateway (Stripe/Midtrans), invoice, dan paket langganan berbayar. | Platform MVP berstatus self-hosted non-komersial untuk penggunaan mandiri. Ambisi multi-user pasca-MVP (DEC-010) tidak mengubah status ini. | Model Bisnis Komersial (TBD) |
 | **OOS-API-04** | **Public Developer REST API & Webhook:** Dokumentasi API terbuka, manajemen API token publik, dan custom webhook push. | Pengujian awal cukup melalui bot Telegram dan dashboard web internal. | Fase 2 Otomatisasi QA |
 | **OOS-APP-05** | **Aplikasi Mobile Asli (iOS / Android Native App):** Pembuatan aplikasi seluler dedicated. | Kebutuhan akses seluler sudah terpenuhi sepenuhnya secara efisien melalui Telegram Bot. | Fase Masa Depan |
 | **OOS-ENT-06** | **Stalwart Masked Email Native Integration:** Penggunaan fitur masked email bawaan Stalwart. | Fitur ini berstatus Enterprise-only dan berbayar pada Stalwart v1.0.3 (`F2`). DomiBox MVP menggunakan primitif Community (alias/virtual routing). | `ADR-0003` |
@@ -89,8 +89,8 @@ Bagian ini menautkan cakupan MVP dengan isu tata kelola pada `docs/00-governance
 
 | ID Pertanyaan | Ringkasan Isu Terbuka | Dampak Terhadap Batasan MVP | Status Resolusi pada Dokumen Ini |
 | --- | --- | --- | --- |
-| **`Q-001`** | Bukti primer untuk Problem-Value Research belum ditemukan. | Spesifikasi kebutuhan bisnis (`BR-001` s/d `BR-004`) disusun berbasis hipotesis terstruktur. | Ditandai `PROPOSED` / `ASSUMPTION`; tidak menghambat pembekuan batasan teknis MVP. |
-| **`Q-002`** | Bukti komparatif kompetitor sebagian besar berstatus placeholder. | Benchmark UX diturunkan dari analisis pola produk sejenis (1secmail, SimpleLogin, DuckDuckGo EP). | Ditandai transparan sebagai input hipotesis pembanding. |
+| **`Q-001`** | Problem-Value Research ditutup 2026-12-07 (DEC-010) berbasis atestasi owner. | Spesifikasi kebutuhan bisnis (`BR-001` s/d `BR-004`) kini berdasar problem-value-research.md v1.0. | Ditutup 2026-12-07 (DEC-010). Target kuantitatif tetap `PROPOSED` (belum terukur). |
+| **`Q-002`** | Ditutup 2026-12-04 (DEC-009): riset kompetitor v1.0 bersumber (matriks 9 kompetitor). | Benchmark UX kini berdasar riset kompetitor v1.0 (DEC-009). | Teresolusi; catatan konflik/yang-tidak-ditemukan tercatat di dokumen riset. |
 | **`Q-003`** | **Eksplisit Batas Cakupan MVP DomiBox:** Apakah temporary-only atau hybrid (temp + permanent)? | **Teresolusi di level PRD/Scope:** MVP mencakup Temporary Mailbox penuh (prioritas utama) ditambah penyediaan Alias/Mailbox Permanen terbatas untuk akun bernilai tinggi. Fitur outbound, billing, dan multi-tenant publik resmi dikeluarkan dari MVP (`OOS-OUT-01` s/d `OOS-BIL-03`). |
 | **`Q-004`** | Model identitas & autentikasi pengguna tunggal (Single Owner Auth). | Memilih antara kunci API sederhana, sesi berbasis cookie terproteksi password, atau pairing token Telegram. | Ditentukan dalam PRD/SRS melalui mekanisme Admin Secret Token / Passkey (`SEC-002`). |
 

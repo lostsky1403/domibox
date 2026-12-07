@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.1 | 2026-11-14 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/01-product/personas-and-user-segments.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/09-research/problem-value-research.md` |
+| PROPOSED | 0.2 | 2026-12-07 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/01-product/prd/product-requirements-document.md`<br>`docs/01-product/personas-and-user-segments.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/09-research/problem-value-research.md` |
 
 ---
 
@@ -41,25 +41,25 @@ Produk kami:
 
 ## 3. Hipotesis Masalah & Nilai (Problem & Value Hypotheses)
 
-Sesuai dengan `docs/00-governance/documentation-standards.md`, bagian ini membedakan secara tegas antara temuan yang telah terverifikasi, hipotesis nilai, dan celah pembuktian yang memerlukan riset primer terperinci (merujuk pada celah `Q-001` / `docs/09-research/problem-value-research.md`).
+Sesuai dengan `docs/00-governance/documentation-standards.md`, bagian ini membedakan secara tegas antara temuan yang telah terverifikasi, hipotesis nilai, dan celah pembuktian yang memerlukan riset primer terperinci. `Q-001` ditutup 2026-12-07 melalui atestasi owner (DEC-010, `docs/09-research/problem-value-research.md` v1.0): ketiga masalah (kecepatan QA, privasi, lolos blocklist) sama penting tanpa ranking; metrik kuantitatif tetap belum terukur.
 
 ### 3.1 Hipotesis Masalah Pengguna (User Problem Hypotheses)
 
 | ID Masalah | Pernyataan Masalah | Tingkat Dampak | Status Bukti | Rujukan & Catatan Validasi |
 | --- | --- | --- | --- | --- |
-| **PRB-001** | **Kelelahan Spam & Paparan Kebocoran:** Pengguna merasa enggan menggunakan email primer untuk pendaftaran layanan baru karena khawatir alamatnya dijual ke pihak ketiga atau terkena spam tak terhentikan. | Tinggi | `ASSUMPTION` | Merujuk pada celah `Q-001`. Data kualitatif umum mendukung, namun survei primer terukur belum dikuantifikasi. |
+| **PRB-001** | **Kelelahan Spam & Paparan Kebocoran:** Pengguna merasa enggan menggunakan email primer untuk pendaftaran layanan baru karena khawatir alamatnya dijual ke pihak ketiga atau terkena spam tak terhentikan. | Tinggi | `ASSUMPTION` | Atestasi owner 2026-12-07 (DEC-010): privasi sama penting dengan kecepatan QA dan lolos blocklist. Tidak ada insiden spam/breach pribadi yang diatestasikan; survei primer terukur belum ada. |
 | **PRB-002** | **Pemblokiran Domain Temp-Mail Publik:** Layanan temp-mail gratisan umum ditolak oleh form pendaftaran web karena domain mereka masuk dalam daftar hitam (*disposable email blocklists*). | Sangat Tinggi | `VERIFIED` | Terkonfirmasi dalam riset komparatif `docs/09-research/competitive-comparative-research.md` dan benchmark UX `docs/09-research/ux-pattern-benchmark.md`. |
 | **PRB-003** | **Friksi Ekstraksi Kode OTP/Verifikasi:** Pengguna harus membuka antarmuka webmail lengkap, menunggu sinkronisasi folder, membuka email HTML berat, dan menyalin manual 4–8 digit kode OTP. | Sedang | `VERIFIED` | Benchmark pada Mail.tm, Guerrilla Mail, SimpleLogin menunjukkan UX copy-first OTP mempersingkat alur kerja secara signifikan. |
-| **PRB-004** | **Ketakutan Kehilangan Akses Akun (Disposable Mail Trap):** Layanan temp-mail publik menghapus email setelah waktu singkat tanpa opsi perpanjangan atau pemulihan permanen, sehingga akun yang terdaftar terkunci selamanya. | Tinggi | `ASSUMPTION` | Menjadi dasar kebutuhan fitur konversi temporary ke permanent alias atau pengaturan TTL fleksibel. |
+| **PRB-004** | **Ketakutan Kehilangan Akses Akun (Disposable Mail Trap):** Layanan temp-mail publik menghapus email setelah waktu singkat tanpa opsi perpanjangan atau pemulihan permanen, sehingga akun yang terdaftar terkunci selamanya. | Tinggi | `ASSUMPTION` | Menjadi dasar kebutuhan fitur konversi temporary ke permanent alias atau pengaturan TTL fleksibel. Atestasi owner 2026-12-07 (DEC-010) tidak mengonfirmasi insiden kehilangan akun pribadi. |
 | **PRB-005** | **Kompleksitas Operasional Mail Server Tradisional:** Menyiapkan Postfix/Dovecot/DKIM/SpamAssassin dari nol membutuhkan keahlian sysadmin tinggi dan rentan salah konfigurasi. | Tinggi | `VERIFIED` | Analisis kelayakan infrastruktur `docs/09-research/mail-infrastructure-suitability.md` menunjukkan perlunya arsitektur terpadu (Stalwart/Docker). |
 
 ### 3.2 Hipotesis Proposisi Nilai (Value Proposition Hypotheses)
 
 | ID Proposisi | Hipotesis Nilai | Target Manfaat Kuantitatif (Hipotesis) | Status Bukti | Kebutuhan Terkait |
 | --- | --- | --- | --- | --- |
-| **VAL-001** | **Domain Kustom Anti-Block:** Penggunaan domain pribadi milik pengguna menghilangkan risiko penolakan form registrasi akibat blocklist domain publik. | Rasio keberhasilan registrasi email masuk mendekati 100% pada domain terverifikasi. | `ASSUMPTION` | `DOM-001`, `BR-001` |
-| **VAL-002** | **Zero-Friction OTP Copy:** Ekstraksi otomatis kode OTP dan tautan verifikasi langsung di banner atas pesan serta notifikasi bot Telegram. | Mengurangi waktu salin kode verifikasi dari rata-rata ~25 detik menjadi < 5 detik. | `PROPOSED` | `OTP-001`, `BOT-001`, `BR-002` |
-| **VAL-003** | **Fleksibilitas Siklus Hidup Mailbox:** Pengguna dapat membuat mailbox sementara 10 menit s/d 7 hari, memperpanjang durasi, atau menetapkan mailbox permanen untuk akun penting. | Menghilangkan risiko "disposable mail trap" sebesar 100% untuk akun yang ingin dipertahankan. | `PROPOSED` | `MBX-001`, `MBX-002`, `BR-001` |
+| **VAL-001** | **Domain Kustom Anti-Block:** Penggunaan domain pribadi milik pengguna menghilangkan risiko penolakan form registrasi akibat blocklist domain publik. | Rasio keberhasilan registrasi email masuk mendekati 100% pada domain terverifikasi. | `ASSUMPTION` (kebutuhan didukung atestasi owner 2026-12-07, DEC-010; target kuantitatif belum terukur) | `DOM-001`, `BR-001` |
+| **VAL-002** | **Zero-Friction OTP Copy:** Ekstraksi otomatis kode OTP dan tautan verifikasi langsung di banner atas pesan serta notifikasi bot Telegram. | Mengurangi waktu salin kode verifikasi dari rata-rata ~25 detik menjadi < 5 detik. | `PROPOSED` (baseline ~25 detik belum bersumber; arah didukung atestasi owner 2026-12-07, DEC-010) | `OTP-001`, `BOT-001`, `BR-002` |
+| **VAL-003** | **Fleksibilitas Siklus Hidup Mailbox:** Pengguna dapat membuat mailbox sementara 10 menit s/d 7 hari, memperpanjang durasi, atau menetapkan mailbox permanen untuk akun penting. | Menghilangkan risiko "disposable mail trap" sebesar 100% untuk akun yang ingin dipertahankan. | `PROPOSED` (kebutuhan buat/ganti email cepat didukung atestasi owner 2026-12-07, DEC-010; target 100% belum terukur) | `MBX-001`, `MBX-002`, `BR-001` |
 | **VAL-004** | **Akses Multi-Kanal Terpadu (Telegram Bot + Web Dashboard):** Pengguna dapat menerima kode OTP langsung di Telegram tanpa perlu membuka browser, atau beralih ke dashboard web untuk inspeksi pesan mendalam. | Mengakomodasi kebutuhan akses mobile cepat (< 3 detik) via bot Telegram. | `PROPOSED` | `BOT-001`, `WEB-001`, `BR-003` |
 | **VAL-005** | **Kedaulatan & Sanitasi Data Total:** Seluruh email disimpan di server privat pengguna; rendering HTML disanitasi ketat untuk mencegah pelacakan pixel dan eksekusi skrip jahat. | Mencegah 100% pelacakan beacon eksternal dan risiko XSS berbasis email. | `VERIFIED` (Desain Konseptual) | `SEC-005`, `SEC-008`, `BR-004` |
 
@@ -98,7 +98,7 @@ Berdasarkan kompilasi riset komparatif (`docs/09-research/competitive-comparativ
 
 ## 6. Asumsi Strategis & Keterbatasan (Strategic Assumptions & Constraints)
 
-1. **Model Penggunaan Tunggal / Privat (`A-REQ-001`):** Untuk rilis MVP, DomiBox ditujukan untuk penggunaan pribadi pemilik (*single-owner*) atau kelompok internal tertutup. Tidak ada sistem pendaftaran publik bebas, penagihan (*billing*), ataupun multi-tenancy komersial.
+1. **Model Penggunaan Tunggal / Privat (`A-REQ-001`):** Untuk rilis MVP, DomiBox ditujukan untuk penggunaan pribadi pemilik (*single-owner*) atau kelompok internal tertutup. Tidak ada sistem pendaftaran publik bebas, penagihan (*billing*), ataupun multi-tenancy komersial. Ambisi pasca-MVP (atestasi owner 2026-12-07, DEC-010): orang lain/organisasi lain dapat memakai DomiBox di kemudian hari. `OOS-MUL-02` dan `OOS-BIL-03` tetap di luar cakupan MVP.
 2. **Infrastruktur Hosting Mandiri (`A-REQ-003`):** Sistem di-host pada VPS Tencent Cloud (`vps-tencent3b`, 2 vCPU, 3.6 GiB RAM, OS Ubuntu 24.04.5 LTS, Docker Engine 29.9.3) yang telah terverifikasi aman dari tabrakan port listening.
 3. **Fokus Inbound SMTP pada MVP:** Mengingat pembatasan port 25 keluar (*outbound*) oleh Tencent Cloud (`F1` / `ADR-0010`), MVP DomiBox berfokus 100% pada penerimaan email masuk (*inbound-only*).
-4. **Ketiadaan Validasi Riset Kuantitatif (`Q-001`):** Angka metrik pain point pengguna belum diverifikasi melalui riset primer skala besar; kebutuhan saat ini diturunkan dari observasi pola engineering dan pemodelan ancaman privasi.
+4. **Validasi Riset Kuantitatif (`Q-001` — ditutup 2026-12-07, DEC-010):** Problem/value kini berdasar atestasi owner (`docs/09-research/problem-value-research.md` v1.0); angka metrik pain point pengguna tetap belum terukur melalui riset primer skala besar — target kuantitatif berstatus `PROPOSED`, bukan pengukuran.

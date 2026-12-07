@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.1 | 2026-11-14 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/00-governance/documentation-standards.md`<br>`docs/00-governance/open-questions.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/personas-and-user-segments.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/01-product/stakeholder-map.md`<br>`docs/02-requirements/traceability/traceability-matrix.md`<br>`docs/09-research/mail-infrastructure-suitability.md`<br>`docs/09-research/ux-pattern-benchmark.md` |
+| PROPOSED | 0.2 | 2026-12-07 | omp-orchestrator/ProductDocs | `docs/00-governance/project-charter.md`<br>`docs/00-governance/documentation-standards.md`<br>`docs/00-governance/open-questions.md`<br>`docs/01-product/product-vision.md`<br>`docs/01-product/personas-and-user-segments.md`<br>`docs/01-product/mvp-scope.md`<br>`docs/01-product/stakeholder-map.md`<br>`docs/02-requirements/traceability/traceability-matrix.md`<br>`docs/09-research/mail-infrastructure-suitability.md`<br>`docs/09-research/ux-pattern-benchmark.md` |
 
 ---
 
@@ -204,6 +204,6 @@ Sesuai dengan ketentuan tata kelola proyek:
 3. **`RISK-005` (Injeksi XSS melalui Email HTML):** Pengirim email menyisipkan skrip berbahaya pada badan email. Mitigasi: Isolasi rendering menggunakan sandboxed iframe dan pembersihan DOM berbasis pustaka sanitasi ketat (`SEC-005`).
 
 ### 11.2 Keterkaitan dengan Isu Terbuka Tata Kelola (`Q-*`)
-1. **`Q-001` (Ketiadaan Riset Masalah Primer Terverifikasi):** Status dokumen `docs/09-research/problem-value-research.md` adalah `PROPOSED/GAP`. PRD ini secara eksplisit menandai seluruh hipotesis masalah sebagai `ASSUMPTION` guna mencegah klaim bukti palsu.
-2. **`Q-002` (Ketiadaan Riset Kompetitif Primer Terverifikasi):** Data komparatif kompetitor pada `docs/09-research/competitive-comparative-research.md` diakui sebagai kerangka perbandingan hipotetis berstatus `PROPOSED`.
+1. **`Q-001` (Riset Masalah — ditutup 2026-12-07, DEC-010):** `docs/09-research/problem-value-research.md` v1.0 berbasis atestasi owner (7 Des 2026). Hipotesis masalah yang tetap `ASSUMPTION` (PRB-001, PRB-004) tetap ditandai demikian; metrik kuantitatif tetap `PROPOSED` (belum terukur).
+2. **`Q-002` (Riset Kompetitif — ditutup 2026-12-04, DEC-009):** Data komparatif kompetitor pada `docs/09-research/competitive-comparative-research.md` v1.0 bersumber (bukan kerangka hipotetis).
 3. **`Q-003` (Batas Cakupan MVP DomiBox):** Dokumen ini secara resmi mengusulkan resolusi bahwa MVP berfokus pada **Temporary Mailbox (TTL) + Permanent Mailbox Terbatas**, dengan pengecualian tegas terhadap kapabilitas outbound SMTP, billing, dan pendaftaran publik.

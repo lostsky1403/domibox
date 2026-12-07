@@ -1,8 +1,8 @@
 # Decision Log (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.3`  
-**Date:** `2026-12-04`  
+**Version:** `0.4`  
+**Date:** `2026-12-07`  
 **Owner:** `Governance / Orchestrator`  
 
 ## Purpose
@@ -21,6 +21,7 @@ Track key project/documentation decisions, rationale, alternatives, and impacts.
 | DEC-008 | 2026-12-03 | Gate 3: baseline arsitektur + produk PR #1 disetujui owner | PR #1 menyatakan baseline NOT APPROVED, Gate 3 pending owner review | Setujui baseline; tolak baseline; tunda | Keputusan owner (Fikri) 2026-12-03 | Menghapus blocker Gate 3; dokumen individual tetap PROPOSED sampai disetujui formal; ADR-001..012, nilai yang diusulkan, dan gate PoC lainnya tetap terbuka | APPROVED (owner) | `docs/08-delivery/phase1-readiness-review.md` |
 
 | DEC-009 | 2026-12-04 | Q-002 ditutup: riset kompetitor lengkap menggantikan placeholder (matriks 9 kompetitor bersumber, matriks harga USD snapshot 2026-12-04, analisis diferensiasi) | Q-002: temuan terverifikasi untuk Competitive-Comparative Research; placeholder v0.1 dibuat per DEC-003 | Biarkan placeholder; riset tanpa sumber | Riset bersumber dari dokumentasi resmi vendor + perbandingan sekunder yang diverifikasi silang, dengan label confidence dan daftar konflik/yang tidak ditemukan | `docs/09-research/competitive-comparative-research.md` v1.0; Q-002 ditutup; Q-001 tetap terbuka | APPROVED (research) | `docs/09-research/competitive-comparative-research.md`, `docs/00-governance/open-questions.md` (Q-002) |
+| DEC-010 | 2026-12-07 | Q-001 ditutup: problem-value research v1.0 berbasis atestasi owner | Q-001 placeholder sejak 2026-11-14 (DEC-003); owner (Fikri) menjawab 4 pertanyaan wawancara 2026-12-07: alat pribadi dulu, multi-user kemudian; ketiga masalah sama penting; alasan membangun tercatat apa adanya | Biarkan placeholder; survei/log pemakaian; atestasi owner | Owner menyatakan atestasinya cukup (jawaban 4); tidak ada klaim "tidak ada proyek serupa" sebagai fakta — Q-002 (DEC-009) membuktikan addy.io/SimpleLogin sudah menyelesaikan alias permanen di domain sendiri; diferensiator yang benar adalah kombinasi mailbox multi-domain cepat + inbox bawaan + panel OTP + Telegram + self-hosted | `docs/09-research/problem-value-research.md` v1.0; Q-001 ditutup; PRB/VAL/persona diperbarui dengan label bukti; OOS-MUL-02/OOS-BIL-03 tetap di luar MVP; metrik kuantitatif tetap PROPOSED (belum terukur) | APPROVED (owner) | `docs/09-research/problem-value-research.md`, `docs/00-governance/open-questions.md` (Q-001) |
 
 ## Update Rules
 - Append new decisions; do not rewrite history except factual corrections (note correction in a new row or revision note).
