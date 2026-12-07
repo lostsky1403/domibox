@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.4 | 2026-12-03 | OpenChamber/DeliveryDocs (live reconciliation) | `docs/08-delivery/bootstrap-status-report.md`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/recovery-state.md`<br>`docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/phase1-preflight-report.md`<br>`docs/08-delivery/plans/phase1-poc-execution-plan.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
+| PROPOSED | 0.5 | 2026-12-07 | OpenChamber/DeliveryDocs (live reconciliation) | `docs/08-delivery/bootstrap-status-report.md`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/recovery-state.md`<br>`docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/phase1-preflight-report.md`<br>`docs/08-delivery/plans/phase1-poc-execution-plan.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
 
 ---
 
@@ -45,7 +45,7 @@ Phase 1 (documentation bootstrap + Jira reconciliation) is materially complete a
 - Legacy `LOG-1 → OPS-002/OPS-005`; Mermaid coverage to NFR-001..012 & SEC-001..012.
 - MBX permanent mapping: FR-003/MBX-003 (permanent conversion), MBX-002 (TTL extension); BRD downstream SEC-001..012.
 - ADR status and TC-001..TC-008 remain `Pending`/`PROPOSED` — traceability links exist but verification not executed.
-- **Gap:** AC execution evidence absent; TCs not run; custom fields beyond SP/labels not audited.
+- **Gap:** AC execution evidence absent; TCs not run. Custom fields audited 2026-12-07 (see `docs/08-delivery/jira-taxonomy.md` v1.0, DEC-011).
 
 ---
 
@@ -88,7 +88,7 @@ All 12 ADRs (`ADR-001`..`ADR-012`) are in `PROPOSED` / `NEEDS OWNER APPROVAL` st
 - Parent linkage verified for all stories/tasks; 14 epics have no parent by design.
 - `description_ac_verified` true for 16 stories (DBX-16..DBX-31); epics + DBX-2 marked `not_reviewed` (summary only).
 - Story points verified for DBX-16..DBX-31; epics/DBX-2 not estimated.
-- **Gaps:** AC written but not executed; custom fields beyond SP/labels unaudited; no sprint assignment; no start dates.
+- **Gaps:** AC written but not executed; no sprint assignment; no start dates set. Custom fields audited 2026-12-07: 8 fields on DBX screens; start date (`customfield_10015`) and sprint (`customfield_10020`) exist as optional fields; no component field in createmeta. See `docs/08-delivery/jira-taxonomy.md` v1.0 (DEC-011).
 - **Missing stories:** OPS-001 (auth) and OPS-004 (rate limit) story gaps noted in recovery state; verify whether covered by existing stories or need new issues.
 
 ---
@@ -128,7 +128,7 @@ All items in `phase1-poc-execution-plan.md` are unexecuted:
 4. Confirm dedicated PoC domain and Cloudflare zone.
 5. Decided per DEC-006 (2026-12-03): canonical ownership is `docs/05-security-privacy/`; `docs/05-security/` removed.
 6. Decide handling of uncommitted `WATCHDOG.yml` changes.
-7. Confirm Jira custom-field audit scope (start date, sprint, component).
+7. ~~Confirm Jira custom-field audit scope (start date, sprint, component).~~ **Answered 2026-12-07 (DEC-011):** start date and sprint exist as optional fields on DBX screens; no component field appears in createmeta. See `docs/08-delivery/jira-taxonomy.md` v1.0.
 8. Confirm whether OPS-001/OPS-004 need new stories or are covered.
 
 ---
@@ -152,7 +152,7 @@ All items in `phase1-poc-execution-plan.md` are unexecuted:
 5. `docs/11-release/` is a README scaffold (rename dari `docs/10-release/` per DEC-006).
 6. `docs/08-delivery/milestones/` contains only a README.md placeholder; no milestone artifacts yet.
 7. OPS-001/OPS-004 story coverage unverified.
-8. Jira custom fields beyond SP/labels unaudited.
+8. ~~Jira custom fields beyond SP/labels unaudited.~~ **RESOLVED 2026-12-07 (DEC-011)** — custom fields audited; see `docs/08-delivery/jira-taxonomy.md` v1.0.
 9. `WATCHDOG.yml` uncommitted changes (owner decision pending) — working tree was clean at the 2026-11-18 preflight.
 10. No owner approval recorded for any ADR or proposed value.
 11. **(NEW, 2026-11-18) Inbound TCP/25 not authorized** — Tencent SG rule + UFW allow required; external probe FILTERED; no active listener. `BLOCKED`.

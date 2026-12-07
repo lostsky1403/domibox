@@ -1,7 +1,7 @@
 # Decision Log (DomiBox)
 
 **Status:** `PROPOSED`  
-**Version:** `0.4`  
+**Version:** `0.5`  
 **Date:** `2026-12-07`  
 **Owner:** `Governance / Orchestrator`  
 
@@ -22,6 +22,7 @@ Track key project/documentation decisions, rationale, alternatives, and impacts.
 
 | DEC-009 | 2026-12-04 | Q-002 ditutup: riset kompetitor lengkap menggantikan placeholder (matriks 9 kompetitor bersumber, matriks harga USD snapshot 2026-12-04, analisis diferensiasi) | Q-002: temuan terverifikasi untuk Competitive-Comparative Research; placeholder v0.1 dibuat per DEC-003 | Biarkan placeholder; riset tanpa sumber | Riset bersumber dari dokumentasi resmi vendor + perbandingan sekunder yang diverifikasi silang, dengan label confidence dan daftar konflik/yang tidak ditemukan | `docs/09-research/competitive-comparative-research.md` v1.0; Q-002 ditutup; Q-001 tetap terbuka | APPROVED (research) | `docs/09-research/competitive-comparative-research.md`, `docs/00-governance/open-questions.md` (Q-002) |
 | DEC-010 | 2026-12-07 | Q-001 ditutup: problem-value research v1.0 berbasis atestasi owner | Q-001 placeholder sejak 2026-11-14 (DEC-003); owner (Fikri) menjawab 4 pertanyaan wawancara 2026-12-07: alat pribadi dulu, multi-user kemudian; ketiga masalah sama penting; alasan membangun tercatat apa adanya | Biarkan placeholder; survei/log pemakaian; atestasi owner | Owner menyatakan atestasinya cukup (jawaban 4); tidak ada klaim "tidak ada proyek serupa" sebagai fakta — Q-002 (DEC-009) membuktikan addy.io/SimpleLogin sudah menyelesaikan alias permanen di domain sendiri; diferensiator yang benar adalah kombinasi mailbox multi-domain cepat + inbox bawaan + panel OTP + Telegram + self-hosted | `docs/09-research/problem-value-research.md` v1.0; Q-001 ditutup; PRB/VAL/persona diperbarui dengan label bukti; OOS-MUL-02/OOS-BIL-03 tetap di luar MVP; metrik kuantitatif tetap PROPOSED (belum terukur) | APPROVED (owner) | `docs/09-research/problem-value-research.md`, `docs/00-governance/open-questions.md` (Q-001) |
+| DEC-011 | 2026-12-07 | Q-005 ditutup: taksonomi Jira DBX otoritatif tercatat dari live probe | Q-005 terbuka sejak bootstrap; taksonomi otoritatif + field wajib tidak ada di dokumen mana pun; owner (Fikri) memilih jalan A 2026-12-07 (Jira tetap dipakai, biar sinkron terus) dan mengonfirmasi situs `fikrichaerul.atlassian.net` | Biarkan Q-005 terbuka sampai probe Phase 12; tutup dengan keputusan (repo otoritatif, Jira cermin) | Live probe 2026-12-07 via `custom.atlassian-jira` (OAuth 2.0, `read:jira-work`, tanpa tulis): proyek DBX team-managed (bukan company-managed), 5 tipe issue, tanpa tipe Spike (spike = Task + label `spike`), field wajib minimal (4; Subtask + parent), 8 custom field di layar DBX; start date + sprint ada sebagai opsional; tidak ada field component | `docs/08-delivery/jira-taxonomy.md` v1.0; Q-005 ditutup; audit §4.2 dikoreksi; gap readiness (a/b) terjawab; BLK-REC-004 sebagian terjawab | APPROVED (owner) | `docs/08-delivery/jira-taxonomy.md`, `docs/00-governance/open-questions.md` (Q-005) |
 
 ## Update Rules
 - Append new decisions; do not rewrite history except factual corrections (note correction in a new row or revision note).

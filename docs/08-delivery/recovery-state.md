@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.2 | 2026-11-16 | omp-orchestrator/recovery | `docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/bootstrap-status-report.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
+| PROPOSED | 0.3 | 2026-12-07 | omp-orchestrator/recovery | `docs/08-delivery/jira-sync-map.json`<br>`docs/08-delivery/epic-catalogue.md`<br>`docs/08-delivery/bootstrap-status-report.md`<br>`docs/02-requirements/traceability/traceability-matrix.md` |
 
 ## 1. Scope & Constraints (evidenced)
 - Recovery performed from local workspace + Atlassian MCP reads only. No Jira items deleted/rewritten except none; no DNS/VPS/deploy changes; no secrets committed.
@@ -110,7 +110,7 @@
 | BLK-REC-001 | **RESOLVED** | Epic linkage/parent for DBX-2 and all stories DBX-16..DBX-31 not evidenced in 2026-11-15 search. | **Resolved 2026-11-16:** DBX-2 parent DBX-13 (EPIC-12) verified via editJiraIssue + getJiraIssue readback. DBX-16..DBX-28 parent linkages verified via getJiraIssue (all 13 stories confirmed parented to correct Epics). DBX-29..DBX-31 created with correct parents (DBX-3, DBX-3, DBX-1). No residual gap. |
 | BLK-REC-002 | **RESOLVED** | Catalogue US-001..US-006 vs Jira US-004..US-016 numbering/content collision and semantic overlaps. | **Resolved 2026-11-16:** Canonical ID mapping documented in `docs/08-delivery/epic-catalogue.md` section 2 (LEGACY NUMBERING SUPERSEDED table). Legacy US-001..US-006 mapped to US-017, US-005, US-018, US-019, US-009, US-007 respectively. No residual gap. |
 | BLK-REC-003 | **RESOLVED** | Catalogue items not represented as distinct verified Jira stories: US-001 (create temp mailbox), US-003 (convert temp→permanent), US-004-catalogue (Cloudflare Email Routing conflict handling). | **Resolved 2026-11-16:** DBX-29 (US-017, temp mailbox), DBX-30 (US-018, temp→permanent), DBX-31 (US-019, Cloudflare conflict) created and verified with correct parents, types, statuses, labels, and AC descriptions. No residual gap. |
-| BLK-REC-004 | **PARTIALLY RESOLVED** | Story descriptions/Gherkin AC and custom fields (story points, etc.) not fully evidenced for DBX-16..DBX-28 in observed MCP responses. | **Updated 2026-11-16:** DBX-16..DBX-28 descriptions/AC reviewed and updated (evidenced in sync map notes). DBX-29..DBX-31 created with testable AC descriptions. Story points verified for DBX-16..DBX-28; DBX-29..DBX-31 SP not set. **Residual gap:** AC not executed/tested (only written); custom fields beyond SP/labels not comprehensively audited (e.g. start date, sprint, component). |
+| BLK-REC-004 | **PARTIALLY RESOLVED** | Story descriptions/Gherkin AC and custom fields (story points, etc.) not fully evidenced for DBX-16..DBX-28 in observed MCP responses. | **Updated 2026-11-16:** DBX-16..DBX-28 descriptions/AC reviewed and updated (evidenced in sync map notes). DBX-29..DBX-31 created with testable AC descriptions. Story points verified for DBX-16..DBX-28; DBX-29..DBX-31 SP not set. **Updated 2026-12-07 (DEC-011):** custom fields audited by live probe — 8 fields on DBX screens; start date (`customfield_10015`) and sprint (`customfield_10020`) exist as optional; no component field in createmeta. See `docs/08-delivery/jira-taxonomy.md` v1.0. **Residual gap:** AC not executed/tested (only written). |
 | BLK-REC-005 | **OPEN** | Local git working tree has unrelated modified file `WATCHDOG.yml` (not staged/committed by recovery). | **Unchanged:** Explicitly excluded from all recovery commits. Owner to review/commit or revert separately. |
 
 ## 6. Git / Delivery State (evidenced)
@@ -125,4 +125,4 @@
 4. ~~Verify/fetch full descriptions & AC for DBX-16..DBX-28; align with traceability matrix and DoD.~~ **COMPLETED 2026-11-16** — descriptions/AC reviewed and updated for DBX-16..DBX-28; DBX-29..DBX-31 created with testable AC. Story points verified for DBX-16..DBX-28; DBX-29..DBX-31 SP not set.
 5. Keep `WATCHDOG.yml` out of recovery commits unless explicitly intended. **OPEN** — unchanged.
 6. **NEW (2026-11-16):** Execute AC test cases for DBX-16..DBX-31 (currently only written, not executed).
-7. **NEW (2026-11-16):** Audit custom fields beyond SP/labels (start date, sprint, component) for completeness.
+7. ~~**NEW (2026-11-16):** Audit custom fields beyond SP/labels (start date, sprint, component) for completeness.~~ **COMPLETED 2026-12-07 (DEC-011)** — see `docs/08-delivery/jira-taxonomy.md` v1.0.
