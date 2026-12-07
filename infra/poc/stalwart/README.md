@@ -1,6 +1,6 @@
 # DomiBox Phase 1A — Isolated Stalwart PoC preparation
 
-**Status:** `PROPOSED` — local artifacts prepared and statically validated. **No live deployment, no VPS/DNS/firewall changes.**
+**Status:** Stage A **PASS** (2026-12-07 10:41 WIB) and Stage B **PASS** (2026-12-07 11:23 WIB) — executed live on `vps-tencent3b` (Tencent Lighthouse `Ubuntu-afW4`). Stack left running: SMTP `0.0.0.0:25`, management loopback `127.0.0.1:18082`.
 **Branch:** `feat/phase1a-stalwart-poc` (based on `origin/docs/project-bootstrap` @ `c97a8e4`; stacked PR planned, base `docs/project-bootstrap`).
 **Verified against vendor docs:** 2026-11-18 — see `docs/vendor-verification.md`.
 
@@ -114,11 +114,11 @@ Executing any of this requires owner authorization recorded first.
 - `bash scripts/validate.sh` → Compose parse, exact v1.1.1 pin, `domibox-poc` isolation, loopback bind, port-collision review, JSON validity, no secret-like assignments, no `REPLACE_WITH_*` placeholders, Python compile, self-tests.
 - `bash scripts/smoke-test.sh` (STATIC) → `overall=NOT_EXECUTED`, `live_functional_test=false`; no network calls.
 
-**Stage A (authorized private PoC, 2026-11-18):** the real LOCAL run passed end-to-end (session, domain/account/alias management, STARTTLS, delivery/retrieval, cleanup). Findings and measurements: `evidence/stage-a-summary.md`; sanitized raw report: `evidence/stage-a-local-report.json`. Live Stalwart differed from the mocks in three ways, now corrected in the runner: session discovery is `/.well-known/jmap`, management `Foo/get` returns `list`, and `urn:stalwart:jmap` is advertised under `accountCapabilities`.
+**Stage A (authorized private PoC, 2026-11-18):** the real LOCAL run passed end-to-end (session, domain/account/alias management, STARTTLS, delivery/retrieval, cleanup). Findings and measurements: `evidence/stage-a-summary.md`; sanitized raw report: `evidence/stage-a-local-report.json`. Live Stalwart differed from the mocks in three ways, now corrected in the runner: session discovery is `/.well-known/jmap`, management `Foo/get` returns `list`, and `urn:stalwart:jmap` is advertised under `accountCapabilities`. **Re-run 2026-12-07 10:41 WIB:** LOCAL mode re-executed on the live stack (run `local-20261207T034151Z-3963b6`) — 8 PASS / 1 BLOCKED / 0 FAIL; container healthy, ports loopback-only at that point.
 
-**Stage B (authorized public inbound test, 2026-11-18):** **BLOCKED at Gate 1** — the supplied Tencent credentials authenticate but enumerate zero CVM instances and Security Groups, so the target Security Group for `ins-f6b2sjfy` cannot be safely identified. No UFW, firewall, DNS or listener change was made. Baseline and requirements: `evidence/stage-b-blocked.md`. **Correction (2026-12-07):** the VPS is a Tencent **Lighthouse** instance (`Ubuntu-afW4`, 2 vCPU / 4 GB / 60 GB, public IP `43.153.206.84`, expires 2027-02-05) — not CVM. The 18 Nov search looked in the wrong product; there is no CVM Security Group for this host. Port 25 is opened via the per-instance Lighthouse firewall (instance → Firewall tab).
+**Stage B (authorized public inbound test, 2026-11-18):** **BLOCKED at Gate 1** — the supplied Tencent credentials authenticate but enumerate zero CVM instances and Security Groups, so the target Security Group for `ins-f6b2sjfy` cannot be safely identified. No UFW, firewall, DNS or listener change was made. Baseline and requirements: `evidence/stage-b-blocked.md`. **Correction (2026-12-07):** the VPS is a Tencent **Lighthouse** instance (`Ubuntu-afW4`, 2 vCPU / 4 GB / 60 GB, public IP `43.153.206.84`, expires 2027-02-05) — not CVM. The 18 Nov search looked in the wrong product; there is no CVM Security Group for this host. Port 25 is opened via the per-instance Lighthouse firewall (instance → Firewall tab). **Executed 2026-12-07 11:23 WIB:** Stage B fully **PASS** — 5 Cloudflare DNS records (DoH-verified), UFW `allow 25/tcp`, Lighthouse firewall TCP/25, bind `0.0.0.0:25`; external port check 46/63 nodes connected; Gmail → PoC alias delivery in ~5 s with DKIM/SPF/DMARC pass.
 
-**Still not performed:** external port-25 test, public DNS/firewall changes, or any Stage B action. Those remain `NOT VERIFIED` / `NOT EXECUTED`.
+**Remaining:** data destruction (`down -v`) needs separate owner approval; the Caddy reverse-proxy stanza remains approval-gated and not authorized.
 
 ### Two-stage live handoff (NOT authorized by this repository)
 
