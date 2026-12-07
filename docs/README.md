@@ -2,7 +2,7 @@
 
 | Status | Versi | Tanggal | Penulis | Dokumen Terkait |
 | --- | --- | --- | --- | --- |
-| PROPOSED | 0.5 | 2026-12-04 | leadbot/research-q002 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
+| PROPOSED | 0.7 | 2026-12-04 | leadbot/readme-rtm-sync-20261204 | `docs/00-governance/project-charter.md`<br>`docs/00-governance/document-control-register.md` |
 
 ---
 
@@ -132,13 +132,13 @@ docs/
 | --- | --- | :---: | --- |
 | **00 Governance** | `project-charter.md`, `documentation-standards.md`, `assumption-log.md` | `PROPOSED` | Fondasi tata kelola & standar metadata. Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: seluruh dokumen masih `PROPOSED` v0.1. Gate 3 disetujui per DEC-008 (2026-12-03); persetujuan dokumen individual tetap menunggu. |
 | **01 Product** | `prd/product-requirements-document.md`, `mvp-scope.md` | `PROPOSED` | Berpijak pada batasan terverifikasi VPS `vps-tencent3b`. |
-| **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*` | `PROPOSED` | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). |
+| **02 Requirements** | `brd.md`, `srs.md`, `nfr-spec.md`, `functional-specs/*`, `traceability/traceability-matrix.md` | `PROPOSED` (RTM `SYNCED` v0.4) | 35 spesifikasi fungsional terpetakan (`DOM`, `MBX`, `INB`, `OTP`, `BOT`, `WEB`, `OPS`). RTM `SYNCED` v0.4 (2026-12-04): sinkron DEC-005/DEC-007 (PR #6) + BR-001 split Q-001/Q-002 (PR #7); dokumen lain di baris ini tetap `PROPOSED`. |
 | **03 Architecture** | `architecture-overview.md`, `adr/ADR-001..012.md` | `PROPOSED` | Arsitektur modular monolith Fastify + Stalwart + PostgreSQL. |
 | **04 Technical** | `database-schema.md`, `api/openapi.yaml`, `error-catalogue.md` | `PROPOSED` | Skema relasional & kontrak antarmuka OpenAPI 3.1. |
 | **05 Security & Privacy** | `docs/05-security-privacy/threat-model.md` | `PROPOSED` | Pemodelan ancaman STRIDE & mitigasi `SEC-001..012`. Kanonikal per DEC-006. |
 | **06 Quality** | `test-strategy.md` | `PROPOSED` | Rencana pengujian piramida Vitest + Playwright (`TC-001..008`). |
 | **07 Operations** | `deployment-architecture.md` | `PROPOSED` | Topologi Docker Compose pada node VPS Tencent Cloud. |
-| **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 disetujui per DEC-008 (2026-12-03). |
+| **08 Delivery** | `epic-catalogue.md`, `bootstrap-status-report.md`, `jira-sync-map.json`, `phase1-preflight-report.md`, `phase1-readiness-review.md`, `recovery-state.md`, `plans/phase1-poc-execution-plan.md` | `PROPOSED` | 14 Epic terstruktur siap sinkronisasi Jira DBX; sync-map 31 entri DBX-1..31. Gate 3 disetujui per DEC-008 (2026-12-03). Re-check preflight 2026-12-04: VPS up, DNS tidak berubah; SSH/Docker belum dicek ulang — lihat `phase1-preflight-report.md` §14. |
 | **09 Research** | `mail-infrastructure-feasibility.md`, `ux-pattern-research.md` | `PROPOSED` | Bukti empiris inspeksi infrastruktur VPS 2026-11-14 (`F1..F6`). Diturunkan dari `VERIFIED` pada housekeeping 2026-12-03: satu riset masih placeholder (Q-001); Q-002 selesai 2026-12-04 (matriks 9 kompetitor, DEC-009). Ada klaim `NOT VERIFIED` di dalam dokumen. |
 | **Scaffold** | `05-security-privacy/README.md`, `06-quality/README.md`, `07-operations/README.md`, `08-delivery/README.md`, `11-release/README.md`, `10-ux/README.md` | `SCAFFOLD` | Penanda struktur saja, bukan isi final; Owner TBD. |
 | **Template arsip** | `docs/templates/TEMPLATE_PRD.v1-original.md` | `PROPOSED` | Arsip template PRD asli dipertahankan per DEC-002; `docs/TEMPLATE_PRD.md` tetap kanonikal (PRD-01). |
@@ -176,3 +176,23 @@ Perubahan pada branch `docs/research-competitive-q002` (PR riset Q-002, base `ma
 
 - `docs/09-research/competitive-comparative-research.md` v0.1 → v1.0: placeholder diganti riset lengkap — matriks 9 kompetitor (1secmail, mail.tm, temp-mail.org, temp-mail.io, Guerrilla Mail, SimpleLogin, addy.io, Firefox Relay, DuckDuckGo Email Protection), matriks harga USD snapshot 2026-12-04, analisis diferensiasi, dan daftar konflik/yang tidak ditemukan. Q-002 ditutup per DEC-009; Q-001 tetap terbuka.
 - Tidak ada perubahan FR yang diusulkan dari riset ini; tiga pola (deactivate/reactivate, catch-all + auto-create regex, kategori/filter) dicatat sebagai kandidat Fase 2.
+
+---
+
+## 7. Catatan Re-check Preflight (2026-12-04)
+
+Perubahan pada branch `docs/preflight-recheck-20261204` (PR re-check preflight, base `main`):
+
+- `docs/08-delivery/phase1-preflight-report.md` ditambah addendum §14 (re-check 2026-12-04): klaim 18 Nov tetap berlaku untuk hal yang bisa dicek ulang dari VM (VPS up — HTTP 80 jawab 301 hidup dari 2 jalur; DNS identik dengan baseline 18 Nov), klaim 16 Nov kedaluwarsa. Isi 18 Nov (§1–§13) tidak diubah.
+- Bukti SSH/Docker 18 Nov (Docker 29.9.3, port 25 bebas di host, disk) tidak dapat diverifikasi ulang dari VM ini (tanpa akses SSH) — statusnya "dilaporkan 18 Nov, belum dicek ulang", bukan dibantah. Port 443, 22, dan 25 eksternal juga tidak dapat diverifikasi dari VM ini.
+- Catatan metode: `nc -vz` dan `dig` lokal dari VM ini tidak dapat dipercaya (nc palsu semua port sukses; dig jawab CGNAT) — bukti memakai DoH + curl lewat proxy.
+- PoC Stalwart tetap NO-GO sampai approval §7 dicatat owner; tidak ada item §7 yang disetujui addendum ini.
+
+---
+
+## 8. Catatan Status RTM (2026-12-04)
+
+Perubahan pada branch `docs/readme-rtm-sync-20261204` (PR perbaikan README §3, base `main`):
+
+- Baris matriks §3 wilayah 02 Requirements diperbaiki: `traceability/traceability-matrix.md` ditambahkan ke daftar dokumen dan RTM dinyatakan `SYNCED` v0.4 (2026-12-04) — sinkron DEC-005/DEC-007 (PR #6) + BR-001 split Q-001/Q-002 (PR #7); dokumen lain di baris itu tetap `PROPOSED`.
+- Tidak ada perubahan isi substantif dokumen lain; tidak ada DEC baru, tidak ada open question yang ditutup.
