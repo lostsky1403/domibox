@@ -1,8 +1,8 @@
 # Tool Capability Audit (DomiBox Bootstrap Session)
 
 **Status:** `PROPOSED`  
-**Version:** `0.1`  
-**Date:** `2026-11-14`  
+**Version:** `0.2`  
+**Date:** `2026-12-07`  
 **Owner:** `Orchestrator`  
 
 ## 1. Purpose
@@ -36,9 +36,10 @@ Record the actual execution environment, tool availability, and external system 
 - **Planned handling:** Prepare local repo/PR assets; document blockers if push/PR cannot be executed without auth.
 
 ### 4.2 Jira
-- **Cloud/site:** `husniadil.atlassian.net` (Atlassian resources accessible via MCP context)
-- **Project key target:** `DBX`
-- **Project verification:** `DBX` observed in prior session context (id `10022`, company-managed Scrum). Re-verification required at Phase 12 before any create/update actions.
+- **Cloud/site:** `fikrichaerul.atlassian.net` (cloudId `f68721b3-e3c7-4a13-aaf9-527700a11dfc`) — verified live 2026-12-07 via `custom.atlassian-jira` (OAuth 2.0 3LO, scope `read:jira-work`, resource-level grant).
+- **Project:** `DBX` (id `10007`, name DomiBox, software, team-managed). Lead: Mochammad Fikri Chaerul Chalik Ramdhan.
+- **Project verification:** issue types (Subtask 10042, Epic 10043, Story 10044, Bug 10045, Task 10046), required fields, 8 custom fields on DBX screens, and workflow (To Do → In Progress → Done) recorded in `docs/08-delivery/jira-taxonomy.md` v1.0 (DEC-011).
+- **Correction (2026-12-07):** this section previously claimed site `husniadil.atlassian.net`, project id `10022`, company-managed Scrum. All three were wrong against the live project.
 - **Write capability:** MCP Jira tools available in session; actual mutation success to be verified during Phase 12 with idempotent checks.
 
 ## 5. Tooling Available in This Agent Environment
