@@ -168,6 +168,7 @@ documents, not a ratified fact.
     one-tap copy button (Bot API `copy_text`) — grammY 1.48.0 exposes
     `InlineKeyboard.copyText(label, text)` natively, so BOT-G9 is resolved
     in favour of one-tap copy, no fallback callback needed.
+11. **Bot service env fixed (8 Dec, pre-merge fix for the live-verification blocker):** `DATABASE_URL` and `STALWART_ADMIN_PASSWORD` in the bot service of `infra/app/docker-compose.yml` were the literal string `<redacted>`, so the bot container exited 1 on start (`getaddrinfo EAI_AGAIN`). Both lines now mirror the api service exactly, so the bot reaches the same Postgres and Stalwart admin as the API. After the push, re-check the pushed file via raw GitHub fetch to confirm the fixed lines survived the push path.
 
 ## Bot spec gaps (BOT-G1..G9, continuing the OTP-G series)
 

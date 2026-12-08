@@ -76,10 +76,10 @@ services:
     command: ["node", "dist/bot/main.js"]
     network_mode: host
     environment:
-      DATABASE_URL: <redacted>
+      DATABASE_URL: postgres://domibox:${POSTGRES_PASSWORD:-domibox}@127.0.0.1:5432/domibox
       STALWART_JMAP_URL: ${STALWART_JMAP_URL:-http://127.0.0.1:18082/jmap/}
       STALWART_ADMIN_USER: ${STALWART_ADMIN_USER:-}
-      STALWART_ADMIN_PASSWORD: <redacted>
+      STALWART_ADMIN_PASSWORD: ${STALWART_ADMIN_PASSWORD:-}
       STALWART_DOMAIN_NAME: ${STALWART_DOMAIN_NAME:-sintaksis.biz.id}
       STALWART_DOMAIN_ID: ${STALWART_DOMAIN_ID:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
