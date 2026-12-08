@@ -1,0 +1,55 @@
+# DomiBox app stack — Phase 1 MBX slice.
+# Compose project `domibox-app`, fully separate from the PoC (`domibox-poc`).
+# NEVER touch PoC files, containers, volumes, or network from here.
+#
+# Ports (VPS, 7 Dec 2026 recon): 3000 is Grafana, 127.0.0.1:8080 is the
+# Traefik dashboard, 5432/18082 are free. The API therefore listens on
+# 127.0.0.1:18083; Postgres has NO host port (internal only); JMAP is
+# reached on the host via host-gateway at 127.0.0.1:18082 (PoC Stalwart).
+# The PoC stack must be RUNNING for the API's /health/ready to go green.
+name: domibox-app
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: domibox
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-domibox}
+      POSTGRES_DB: domibox
+    volumes:
+      - domibox-app-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U domibox -d domibox"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # No host port: Postgres is reachable only inside this compose network.
+
+  api:
+    build:
+      context: ../api
+      dockerfile: Dockerfile
+    environment:
+      DATABASE_URL: postgres://domibox:${POSTGRES_PASSWORD:-domibox}@db:5432/domibox
+      STALWART_JMAP_URL: ${STALWART_JMAP_URL:-http://host.docker.internal:18082/jmap/}
+      STALWART_ADMIN_USER: ${STALWART_ADMIN_USER:-}
+      STALWART_ADMIN_PASSWORD: ${STALWART_ADMIN_PASSWORD:-}
+      STALWART_DOMAIN_NAME: ${STALWART_DOMAIN_NAME:-sintaksis.biz.id}
+      STALWART_DOMAIN_ID: ${STALWART_DOMAIN_ID:-}
+      HOST: "0.0.0.0"
+      PORT: "18083"
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PURGE_INTERVAL_MS: ${PURGE_INTERVAL_MS:-60000}
+      PURGE_GRACE_MS: ${PURGE_GRACE_MS:-0}
+    ports:
+      - "127.0.0.1:18083:18083"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      db:
+        condition: service_healthy
+    # The API needs the PoC Stalwart JMAP on the host (18082). Compose
+    # cannot depend on it (different project); /health/ready reports it.
+
+volumes:
+  domibox-app-db:
