@@ -87,15 +87,30 @@ documents, not a ratified fact.
    `verification_token`. Seed pilot domain `sintaksis.biz.id` ACTIVE
    (verified live via DNS/MX in Stage B). **No `messages` table** in this
    slice (JMAP-direct read needs no DB inbox; it belongs to INB-001).
-8. **Ports:** app API on `127.0.0.1:18083` (NOT 8080 — Traefik dashboard on
-   loopback; NOT 3000 — Grafana). Postgres internal only, no host port.
-   JMAP via `http://host.docker.internal:18082/jmap/` with `extra_hosts:
-   host-gateway`. Compose project `domibox-app`, fully separate from
+8. **Networking — api on host network (fixed 8 Dec 2026, live
+   verification):** the PoC Stalwart admin binds 127.0.0.1 only, by
+   design; a bridge-networked container cannot reach host loopback
+   (`host.docker.internal` resolves to the host gateway IP, which Stalwart
+   does not listen on — the as-shipped compose crashed the API on startup
+   with ConnectTimeoutError). The api service therefore uses
+   `network_mode: host`, binds 127.0.0.1:18083, and reaches JMAP at
+   `http://127.0.0.1:18082/jmap/`. Postgres gets a loopback-only published
+   port (127.0.0.1:5432) so the host-networked api can reach it. Nothing
+   is exposed off-host. Compose project `domibox-app`, fully separate from
    `domibox-poc` — PoC files, containers, volumes and network are never
-   touched.
+   touched. A production topology should put the Stalwart admin on a
+   private Docker network instead of host loopback; that is a later slice.
 9. **Stack pins:** Node 24 (`node:24-alpine`), Fastify v4, TypeScript,
    PostgreSQL 16-alpine, Drizzle ORM (chosen; docs list
    Drizzle/Kysely/Prisma unpinned), pino logging, Vitest + Supertest.
+10. **Migration runs at container start (fixed 8 Dec 2026, live
+    verification):** the as-shipped image could not migrate at all —
+    `dist/db/migrate.js` failed ENOENT because tsc does not copy the .sql
+    file, and compose never ran migrations (the first mailbox create 500'd
+    on missing tables). The Dockerfile now copies `0001_init.sql` into
+    `dist/db/`, and `docker-entrypoint.sh` runs `node dist/db/migrate.js`
+    before the server (idempotent, safe on every start). Local dev still
+    uses `npm run db:migrate`.
 
 ## Spec gaps hit while building
 
@@ -149,6 +164,7 @@ domain resolve + throwaway account create/destroy.
 
 1. `docker compose -f infra/app/docker-compose.yml up --build -d` (PoC
    stack must be RUNNING first — the API talks to its JMAP on 18082).
+   The migration runs automatically at container start; no manual psql.
 2. `curl localhost:18083/health/ready` → 200, `database: ok`,
    `stalwartJmap: ok`.
 3. `curl -X POST localhost:18083/api/v1/mailboxes -d '{"ttl":"10m"}'` →

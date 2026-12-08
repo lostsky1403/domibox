@@ -2,11 +2,22 @@
 # Compose project `domibox-app`, fully separate from the PoC (`domibox-poc`).
 # NEVER touch PoC files, containers, volumes, or network from here.
 #
-# Ports (VPS, 7 Dec 2026 recon): 3000 is Grafana, 127.0.0.1:8080 is the
-# Traefik dashboard, 5432/18082 are free. The API therefore listens on
-# 127.0.0.1:18083; Postgres has NO host port (internal only); JMAP is
-# reached on the host via host-gateway at 127.0.0.1:18082 (PoC Stalwart).
+# Networking (fixed 8 Dec 2026, live verification): the PoC Stalwart admin
+# port binds 127.0.0.1 ONLY, by design (§7: loopback-only admin). A
+# bridge-networked container cannot reach host loopback:
+# `host.docker.internal` resolves to the host's gateway IP, which
+# Stalwart does not listen on. So the api service runs on the HOST
+# network instead (`network_mode: host`), loopback-bound
+# (HOST 127.0.0.1, port 18083).
+# Consequences, all loopback-only:
+#   - Postgres gets a loopback-only published port (127.0.0.1:5432) so the
+#     host-networked api can reach it; nothing is exposed off-host.
+#   - The api's `ports:` mapping is gone (ignored under host networking).
 # The PoC stack must be RUNNING for the API's /health/ready to go green.
+#
+# Ports (VPS, 7 Dec 2026 recon): 3000 is Grafana, 127.0.0.1:8080 is the
+# Traefik dashboard. API on 127.0.0.1:18083, Postgres on 127.0.0.1:5432,
+# JMAP on 127.0.0.1:18082 (PoC Stalwart).
 name: domibox-app
 
 services:
@@ -18,33 +29,35 @@ services:
       POSTGRES_DB: domibox
     volumes:
       - domibox-app-db:/var/lib/postgresql/data
+    ports:
+      # Loopback-only publish: the host-networked api reaches Postgres
+      # here. NOT exposed off-host.
+      - "127.0.0.1:5432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U domibox -d domibox"]
       interval: 5s
       timeout: 3s
       retries: 10
-    # No host port: Postgres is reachable only inside this compose network.
 
   api:
     build:
-      context: ../api
+      context: ../../apps/api
       dockerfile: Dockerfile
+    # Host network: the only way to reach the PoC Stalwart admin on host
+    # loopback (127.0.0.1:18082). The api itself binds 127.0.0.1:18083.
+    network_mode: host
     environment:
-      DATABASE_URL: postgres://domibox:${POSTGRES_PASSWORD:-domibox}@db:5432/domibox
-      STALWART_JMAP_URL: ${STALWART_JMAP_URL:-http://host.docker.internal:18082/jmap/}
+      DATABASE_URL: postgres://domibox:${POSTGRES_PASSWORD:-domibox}@127.0.0.1:5432/domibox
+      STALWART_JMAP_URL: ${STALWART_JMAP_URL:-http://127.0.0.1:18082/jmap/}
       STALWART_ADMIN_USER: ${STALWART_ADMIN_USER:-}
       STALWART_ADMIN_PASSWORD: ${STALWART_ADMIN_PASSWORD:-}
       STALWART_DOMAIN_NAME: ${STALWART_DOMAIN_NAME:-sintaksis.biz.id}
       STALWART_DOMAIN_ID: ${STALWART_DOMAIN_ID:-}
-      HOST: "0.0.0.0"
+      HOST: "127.0.0.1"
       PORT: "18083"
       LOG_LEVEL: ${LOG_LEVEL:-info}
       PURGE_INTERVAL_MS: ${PURGE_INTERVAL_MS:-60000}
       PURGE_GRACE_MS: ${PURGE_GRACE_MS:-0}
-    ports:
-      - "127.0.0.1:18083:18083"
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
     depends_on:
       db:
         condition: service_healthy

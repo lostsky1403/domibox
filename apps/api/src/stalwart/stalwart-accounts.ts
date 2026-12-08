@@ -55,8 +55,11 @@ export async function resolveDomainId(client: JmapClient, domainName: string): P
 
 /**
  * Create one dedicated Stalwart account for a mailbox and return its id.
- * The account's `name` is the mailbox local part; its alias is the full
- * address. The caller registers the id as run-owned via `onCreated` BEFORE
+ * The account's `name` is the mailbox local part; its alias `name` is the
+ * bare local part too — Stalwart validates alias names as local parts (the
+ * domain is carried by `domainId`). Sending the full address was rejected
+ * live with `invalidPatch: Invalid email local part` (fixed 8 Dec 2026).
+ * The caller registers the id as run-owned via `onCreated` BEFORE
  * any readback, so a failed verification cannot orphan the account.
  */
 export async function createMailboxAccount(
@@ -69,7 +72,7 @@ export async function createMailboxAccount(
     onCreated?: (accountId: string) => void;
   },
 ): Promise<string> {
-  const aliasName = `${opts.localPart}@${opts.domainName}`;
+  const aliasName = opts.localPart;
   const obj = {
     "@type": "User",
     name: opts.localPart,

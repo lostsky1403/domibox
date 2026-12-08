@@ -41,7 +41,7 @@ function readInt(source: NodeJS.ProcessEnv, key: string, fallback: number): numb
 export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
   return {
     databaseUrl: read(source, "DATABASE_URL"),
-    stalwartJmapUrl: read(source, "STALWART_JMAP_URL", "http://host.docker.internal:18082/jmap/"),
+    stalwartJmapUrl: read(source, "STALWART_JMAP_URL", "http://127.0.0.1:18082/jmap/"),
     stalwartAdminUser: read(source, "STALWART_ADMIN_USER"),
     stalwartAdminPassword: read(source, "STALWART_ADMIN_PASSWORD"),
     stalwartDomainName: read(source, "STALWART_DOMAIN_NAME", "sintaksis.biz.id"),

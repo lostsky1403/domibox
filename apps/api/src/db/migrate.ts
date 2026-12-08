@@ -4,6 +4,11 @@
  * Idempotent — the SQL uses IF NOT EXISTS / ON CONFLICT DO NOTHING.
  * Not a full migration framework; later slices should adopt drizzle-kit
  * migrations with a journal once the schema stabilises.
+ *
+ * In the Docker image the entrypoint runs `node dist/db/migrate.js`
+ * before the server starts; the Dockerfile copies 0001_init.sql into
+ * dist/db/ because tsc does not copy .sql assets (without it the runner
+ * fails ENOENT in the image — found in live verification, 8 Dec 2026).
  */
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";

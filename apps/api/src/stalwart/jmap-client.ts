@@ -70,7 +70,7 @@ export class JmapClient {
   private readonly fetchImpl: FetchImpl;
 
   /**
-   * @param url JMAP API endpoint, e.g. http://host.docker.internal:18082/jmap/
+   * @param url JMAP API endpoint, e.g. http://127.0.0.1:18082/jmap/
    * @param user Stalwart admin (or account) username for Basic auth
    * @param password Stalwart password (never logged)
    * @param fetchImpl injectable transport (tests pass a mock)
