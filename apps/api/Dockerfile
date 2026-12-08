@@ -20,6 +20,7 @@ COPY --from=build /app/dist ./dist
 # tsc does not copy non-TS assets: the migration SQL must be copied
 # explicitly, or dist/db/migrate.js fails ENOENT at runtime.
 COPY --from=build /app/src/db/migrations/0001_init.sql ./dist/db/0001_init.sql
+COPY --from=build /app/src/db/migrations/0002_bot.sql ./dist/db/0002_bot.sql
 COPY docker-entrypoint.sh ./docker-entrypoint.sh
 USER domibox
 EXPOSE 18083

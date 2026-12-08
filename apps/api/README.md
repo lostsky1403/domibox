@@ -1,10 +1,15 @@
-# DomiBox API — Phase 1 MBX slice
+# DomiBox API — MBX slice + Telegram bot slice
 
 Fastify v4 + TypeScript + PostgreSQL 16 + Drizzle ORM. Node 24 (Alpine in
-the container). This slice implements **MBX-001** (create a mailbox) and
+the container). The MBX slice implements **MBX-001** (create a mailbox) and
 **INB-004** (list a mailbox's messages, JMAP-direct), plus the MBX-005
-purge-worker sweep skeleton. Everything else in the OpenAPI surface
-(domains, auth, OTP, global inbox, delete/extend/convert) is a later slice.
+purge-worker sweep skeleton. The bot slice adds a single-owner Telegram
+bot (**BOT-001/002/005**, pull-only) as a second entrypoint in the same
+package: `/start /new /inbox /list /status /extend /delete` via grammY
+long polling. No OTP in the bot yet (OTP center is kept for later), no
+push yet (needs INB-001). Everything else in the OpenAPI surface
+(domains, auth, OTP, global inbox, delete/extend/convert HTTP routes) is
+a later slice.
 
 > **Status: LIVE VERIFICATION PENDING.** No test in this slice has been run
 > against a live Stalwart or Postgres yet — the authoring host has no Node.
@@ -17,8 +22,14 @@ purge-worker sweep skeleton. Everything else in the OpenAPI surface
 ```sh
 cp .env.example .env        # fill in the Stalwart admin credentials
 npm ci
-npm run db:migrate          # applies src/db/migrations/0001_init.sql
+npm run db:migrate          # applies migrations 0001_init + 0002_bot
 npm run dev                 # or: npm run build && npm start
+```
+
+Bot (needs `TELEGRAM_BOT_TOKEN` + `TELEGRAM_OWNER_CHAT_IDS` in `.env`):
+
+```sh
+npm run build && npm run bot   # node dist/bot/main.js (long polling)
 ```
 
 With Docker Compose (from the repo root, see `infra/app/`):
@@ -107,10 +118,93 @@ documents, not a ratified fact.
     verification):** the as-shipped image could not migrate at all —
     `dist/db/migrate.js` failed ENOENT because tsc does not copy the .sql
     file, and compose never ran migrations (the first mailbox create 500'd
-    on missing tables). The Dockerfile now copies `0001_init.sql` into
-    `dist/db/`, and `docker-entrypoint.sh` runs `node dist/db/migrate.js`
-    before the server (idempotent, safe on every start). Local dev still
-    uses `npm run db:migrate`.
+    on missing tables). The Dockerfile now copies `0001_init.sql` (and
+    `0002_bot.sql`) into `dist/db/`, and `docker-entrypoint.sh` runs
+    `node dist/db/migrate.js` before the server (idempotent, safe on every
+    start). Local dev still uses `npm run db:migrate`.
+
+## Bot decisions (provisional — need owner ratification at merge)
+
+1. **Long polling, not webhook.** Spec + ADR say webhook over HTTPS. The
+   dev VPS has no public HTTPS endpoint for Telegram to call, and a Caddy
+   stanza was never authorised. grammY long polling (`bot.start()`) needs
+   only outbound HTTPS from the VPS and is the standard single-owner
+   setup. The spec'd `POST /api/v1/telegram/webhook` endpoint is a later
+   slice, landing with production HTTPS deployment.
+2. **Bot in-process in `apps/api`, second entrypoint** (`src/bot/`,
+   `node dist/bot/main.js`). It shares the service layer — no HTTP
+   bot→API calls — so no plaintext mailbox token is ever persisted: the
+   token is shown once in the `/new` reply and then forgotten; inbox reads
+   go through `service.getById` + JMAP in-process.
+3. **Env allowlist instead of dashboard pairing.** `/pair` is OUT: the
+   spec pairing flow needs a Web Dashboard (to mint the 8-char token), a
+   `users` table, and `telegram_bindings.user_id` — none exist.
+   `TELEGRAM_OWNER_CHAT_IDS` is the allowlist (BOT-001/SEC-006).
+   Bootstrap: unpaired `/start` replies once with the sender's OWN chat
+   id and executes nothing; every other unpaired update is silently
+   dropped. A chat id is not a secret; the bot token is never logged or
+   replied.
+4. **`telegram_mailboxes` table only** (migration 0002, additive). No
+   `telegram_bindings` (its DDL has `user_id REFERENCES users(id)` and no
+   `users` table exists), no `telegram_sessions` (no grammY session state
+   is needed — commands are stateless).
+5. **Service-level extend/delete, no new HTTP endpoints.**
+   `MailboxService.extend(id, minutes)` and `deleteMailbox(id)` are used
+   by the bot in-process only; the API still exposes only create + get.
+   WEB adds the routes later.
+6. **Pull-only; push stubbed.** BOT-003 push needs an ingestion trigger
+   (INB-001), which has no contract and no worker. `src/bot/notify.ts`
+   provides `notifyNewMessage()` — send logic over a mailbox→chat lookup,
+   unit-tested with a fake sender — NOT wired to any trigger in this
+   slice, and the PR must say so plainly.
+7. **Unread count omitted from `/list`** — `messageCount` is honestly 0
+   until INB-001; the count is omitted rather than fabricated.
+8. **`/otp` OUT** — OTP center is kept for later; `/inbox` shows no OTP
+   and there is no "Salin OTP" button until that slice lands.
+9. **Unpaired `/start` reveals the sender's own chat id** — bootstrap
+   only, discloses nothing else (BOT-001/SEC-006 note).
+10. **grammY `1.48.0`, pinned exact**; no session or rate-limiter plugins
+    (the single-owner allowlist is the control). "Salin Alamat" is a
+    one-tap copy button (Bot API `copy_text`) — grammY 1.48.0 exposes
+    `InlineKeyboard.copyText(label, text)` natively, so BOT-G9 is resolved
+    in favour of one-tap copy, no fallback callback needed.
+
+## Bot spec gaps (BOT-G1..G9, continuing the OTP-G series)
+
+- **BOT-G1 — Pairing as spec'd cannot run.** The flow needs a Web
+  Dashboard to mint the 8-char token, a `users` table, and
+  `telegram_bindings.user_id` — none exist. Slice uses the env allowlist;
+  real pairing belongs to the dashboard slice.
+- **BOT-G2 — Webhook vs polling.** Tech spec §1 + SRS §4.2 + api-spec all
+  say webhook HTTPS; the dev VPS has no public HTTPS and the Caddy stanza
+  was never authorised. Slice polls; webhook is a production-deployment
+  decision, not a bot-code decision.
+- **BOT-G3 — Push has no trigger.** BOT-003 / NFR-006 (≤2s push) assume an
+  ingestion pipeline that notices new mail. INB-001 has no contract and no
+  worker, so push latency is unmeasurable and push itself is out of this
+  slice; only the `notifyNewMessage` hook is stubbed.
+- **BOT-G4 — `/otp` + BOT-004 depend on the OTP center**, which Fikri
+  kept for later (8 Dec 13:24). No OTP in `/inbox`, no "Salin OTP"
+  button, until that slice lands.
+- **BOT-G5 — MBX-002/MBX-004 (extend/delete) are not in the API.** Only
+  POST create + GET by id exist. Slice adds service methods used
+  in-process only; no HTTP routes (WEB adds them later).
+- **BOT-G6 — Unread count needs INB-001.** BOT-005 acceptance asks for
+  unread counts; `messageCount` is honestly 0 (Phase 1 TODO) and there is
+  no DB inbox to count from. `/list` omits the count rather than
+  fabricating it.
+- **BOT-G7 — `telegram_bindings` FK points at nothing.** DDL says
+  `user_id REFERENCES users(id)` but no `users` table exists in code or
+  migration 0001. Bindings table deferred to the pairing slice.
+- **BOT-G8 — Doc contradictions.** (a) ADR-008 cites SEC-005 for the owner
+  allowlist, but SEC-005 is HTML sanitisation/anti-XSS; the allowlist
+  control is SEC-006. (b) Deployment-spec puts `TELEGRAM_BOT_TOKEN` in
+  the `api` service env yet defines no bot service — it predates any bot
+  architecture. Both flagged for docs governance.
+- **BOT-G9 — "Salin" button mechanics: RESOLVED at implementation.**
+  Bot API `copy_text` inline buttons ARE exposed by the pinned grammY
+  1.48.0 (`InlineKeyboard.copyText`); one-tap copy is used, no fallback
+  callback needed.
 
 ## Spec gaps hit while building
 
@@ -150,15 +244,23 @@ npm run test:integration   # live only: DOMIBOX_LIVE_TESTS=1 + DATABASE_URL
                            # + STALWART_JMAP_URL + admin credentials
 ```
 
-Unit: local-part/TTL/token/UUIDv7 rules, JMAP strict validation with a
-mocked transport (every call id exactly once, method-name match,
-`type:"error"` fails, non-empty `notCreated`/`notUpdated`/`notDestroyed`
-fails, `Foo/get` accepts `list` or `data`), error-envelope mapping
-(409/410/502), purge helpers. Integration (Supertest, live-gated, each
-test destroys its Stalwart account ownership-guarded and deletes its DB
-row): mailbox create (random/custom/permanent), 409 conflict, 400s,
-404, message list (empty inbox, 401s, limit validation), JMAP session +
-domain resolve + throwaway account create/destroy.
+Unit (80 tests, all green): local-part/TTL/token/UUIDv7 rules, JMAP strict
+validation with a mocked transport (every call id exactly once,
+method-name match, `type:"error"` fails, non-empty
+`notCreated`/`notUpdated`/`notDestroyed` fails, `Foo/get` accepts `list`
+or `data`), error-envelope mapping (409/410/502), purge helpers, plus the
+bot slice (34 tests): allowlist parsing + unpaired /start reply + silent
+drop, command handlers with a fake ctx + stub service/JMAP (token-once +
+3 buttons, TTL handling, inbox max 5, ownership refusals, extend/delete,
+callbacks), notify hook (send-only-to-owners, 0 when unowned).
+Integration (Supertest, live-gated, each test destroys its Stalwart
+account ownership-guarded and deletes its DB row): mailbox create
+(random/custom/permanent), 409 conflict, 400s, 404, message list (empty
+inbox, 401s, limit validation), JMAP session + domain resolve +
+throwaway account create/destroy, plus bot commands live (`/new` creates
+a real mailbox, `/inbox` shows a real SMTP test mail, `/extend` moves
+`expiresAt`, `/delete` destroys the account + marks DELETED) and a
+`getMe` token check (skipped unless `TELEGRAM_BOT_TOKEN` is set).
 
 ## How to verify (for the verifier, on the VPS)
 
@@ -178,6 +280,25 @@ domain resolve + throwaway account create/destroy.
 6. Check no stray `mbx-*` accounts remain in Stalwart afterwards
    (`x:Account/query` or the purge sweep after the 10m TTL expires).
 
+### Bot (needs a real token + Fikri's chat)
+
+7. Create the bot via @BotFather (name/username are Fikri's choice) and
+   put the token in `.env` as `TELEGRAM_BOT_TOKEN` (via the Secure Vault,
+   never in chat). The `bot` service starts with the stack in step 1.
+8. Send `/start` to the bot from Fikri's Telegram: it replies once with
+   his chat id ("belum dipasangkan"). Paste that id into `.env` as
+   `TELEGRAM_OWNER_CHAT_IDS` and restart the bot
+   (`docker compose -f infra/app/docker-compose.yml restart bot`).
+9. `/start` again → paired help. `/new` → real mailbox (address + token
+   shown once). Send a test mail to it, `/inbox` → the mail listed.
+   `/extend <id> 24h`, `/list`, `/status`, `/delete <id>` — each replies
+   in seconds. An unknown chat's commands are silently dropped (send
+   `/start` from another account to check: one "belum dipasangkan" reply
+   with its own chat id, nothing else).
+10. `npm run test:integration` also runs the bot live tests (needs
+    `TELEGRAM_BOT_TOKEN` set for the `getMe` check; the command tests
+    use a fake ctx against the real service/JMAP/DB).
+
 ## Layout
 
 ```
@@ -185,14 +306,20 @@ src/
   server.ts               Fastify bootstrap, /health/live + /health/ready
   config/env.ts           env parsing (fail fast on missing required vars)
   db/client.ts            Drizzle + pg Pool
-  db/schema/              domains + mailboxes (Drizzle)
+  db/schema/              domains + mailboxes + telegram_mailboxes (Drizzle)
   db/migrations/0001_init.sql   DDL + pilot-domain seed
-  db/migrate.ts           minimal idempotent migration runner
+  db/migrations/0002_bot.sql    telegram_mailboxes (additive, idempotent)
+  db/migrate.ts           minimal idempotent migration runner (0001, 0002)
   errors.ts               ApiError + OpenAPI error envelope
   modules/mailboxes/      validation (local part/TTL/token/UUIDv7),
-                          service (create/get, compensating Stalwart cleanup),
+                          service (create/get/extend/deleteMailbox,
+                          compensating Stalwart cleanup),
                           routes (POST/GET)
   modules/messages/       GET .../messages (INB-004, X-Mailbox-Token)
+  bot/                    grammY bot: bot.ts (wiring), main.ts (polling
+                          entrypoint), commands.ts (handlers + BotStore),
+                          keyboards.ts, allowlist.ts, notify.ts (push hook
+                          stub, NOT wired to any trigger)
   stalwart/jmap-client.ts JMAP client, strict validation ported from the PoC
   stalwart/stalwart-accounts.ts  domain resolve, account create/destroy
                           (ownership-guarded)
