@@ -221,7 +221,7 @@ describeLive("Telegram bot commands (live)", () => {
       else await new Promise((r) => setTimeout(r, 3000));
     }
     expect(seen, `/inbox never showed the test mail (${subject})`).toBe(true);
-  });
+  }, 60_000); // Poll loop runs up to 30s (10 x 3s); must exceed vitest's 5s default when the config testTimeout is not picked up.
 
   it("/extend moves expiresAt in the DB", async () => {
     const mbx = await newMailboxViaBot();
