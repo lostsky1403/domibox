@@ -45,7 +45,7 @@ const describeTokenLive = TOKEN_LIVE ? describe : describe.skip;
 /** Minimal raw-SMTP send (no dependency): EHLO → MAIL → RCPT → DATA → QUIT. */
 async function sendTestMail(to: string, subject: string, body: string): Promise<void> {
   const commands = [
-    "EHLO domibox-test\r\n",
+    "EHLO domibox-test.local\r\n",
     "MAIL FROM:<bot-test@domibox.local>\r\n",
     `RCPT TO:<${to}>\r\n`,
     "DATA\r\n",
