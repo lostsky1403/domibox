@@ -43,6 +43,7 @@ export function createBot(deps: BotDeps): Bot<Context> {
   });
   bot.command("start", handlers.start);
   bot.command("new", handlers.newMailbox);
+  bot.command("domains", handlers.listDomains);
   bot.command("inbox", handlers.inbox);
   bot.command("list", handlers.list);
   bot.command("status", handlers.status);

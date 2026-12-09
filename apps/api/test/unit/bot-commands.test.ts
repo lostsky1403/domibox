@@ -23,8 +23,16 @@ import {
 import { JmapError, type EmailSummary, type JmapClient } from "../../src/stalwart/jmap-client.js";
 
 const DOMAIN = "sintaksis.biz.id";
+const OPSNIX = "opsnix.biz.id";
 const OWNER = 111;
 const OTHER = 999;
+
+const PILOT_ID = uuidv7();
+const OPSNIX_ID = uuidv7();
+const ACTIVE_DOMAINS = [
+  { id: PILOT_ID, name: DOMAIN },
+  { id: OPSNIX_ID, name: OPSNIX },
+];
 
 function fakeRow(overrides: Partial<MailboxRow> = {}): MailboxRow {
   const now = new Date();
@@ -52,20 +60,29 @@ function stubService() {
   const rows = new Map<string, MailboxRow>();
   const destroyed: string[] = [];
   const createdTtls: Array<string | undefined> = [];
+  const createdDomainIds: Array<string | undefined> = [];
   const service = {
     rows,
     destroyed,
     createdTtls,
-    async create(input: { type?: unknown; ttl?: unknown }) {
+    createdDomainIds,
+    async listActiveDomains() {
+      return ACTIVE_DOMAINS;
+    },
+    async create(input: { type?: unknown; ttl?: unknown; domainId?: unknown }) {
       const ttl = (input.ttl ?? "1h") as TtlOption;
       createdTtls.push(input.ttl as string | undefined);
+      createdDomainIds.push(input.domainId as string | undefined);
+      const domainName =
+        ACTIVE_DOMAINS.find((d) => d.id === input.domainId)?.name ?? DOMAIN;
       const now = new Date();
       const row = fakeRow({
+        domainId: (input.domainId as string | undefined) ?? PILOT_ID,
         localPart: `mbx-${uuidv7().slice(0, 8)}`,
         expiresAt: computeExpiresAt(now, TTL_OPTIONS[ttl]),
         durationMinutes: TTL_OPTIONS[ttl],
       });
-      row.address = `${row.localPart}@${DOMAIN}`;
+      row.address = `${row.localPart}@${domainName}`;
       rows.set(row.id, row);
       return { detail: serializeMailbox(row, now), token: "t".repeat(32) };
     },
@@ -92,6 +109,7 @@ function stubService() {
     rows: Map<string, MailboxRow>;
     destroyed: string[];
     createdTtls: Array<string | undefined>;
+    createdDomainIds: Array<string | undefined>;
   };
 }
 
@@ -214,7 +232,7 @@ describe("/start", () => {
     const f = fakeCtx({ chatId: OWNER, text: "/start" });
     await handlers.start(f.ctx);
     expect(f.replies).toHaveLength(1);
-    for (const cmd of ["/new", "/inbox", "/list", "/status", "/extend", "/delete"]) {
+    for (const cmd of ["/new", "/domains", "/inbox", "/list", "/status", "/extend", "/delete"]) {
       expect(f.replies[0].text).toContain(cmd);
     }
   });
@@ -262,6 +280,56 @@ describe("/new", () => {
     expect(f.replies).toHaveLength(1);
     expect(f.replies[0].text).toMatch(/ttl must be one of/);
     expect(rows).toHaveLength(0);
+  });
+
+  it("/new opsnix.biz.id creates on that domain (default TTL)", async () => {
+    const { handlers, service } = makeHandlers();
+    const f = fakeCtx({ chatId: OWNER, text: "/new opsnix.biz.id" });
+    await handlers.newMailbox(f.ctx);
+    expect(f.replies).toHaveLength(1);
+    expect(f.replies[0].text).toContain(OPSNIX);
+    expect(service.createdDomainIds).toEqual([OPSNIX_ID]);
+    // No TTL arg: resolveTtl returns the canonical default label "1h".
+    expect(service.createdTtls).toEqual(["1h"]);
+  });
+
+  it("/new 1h opsnix.biz.id honours TTL + domain", async () => {
+    const { handlers, service } = makeHandlers();
+    const f = fakeCtx({ chatId: OWNER, text: "/new 1h opsnix.biz.id" });
+    await handlers.newMailbox(f.ctx);
+    expect(service.createdTtls).toEqual(["1h"]);
+    expect(service.createdDomainIds).toEqual([OPSNIX_ID]);
+    expect(f.replies[0].text).toContain(OPSNIX);
+  });
+
+  it("/new opsnix.biz.id 24h (domain first) honours both", async () => {
+    const { handlers, service } = makeHandlers();
+    const f = fakeCtx({ chatId: OWNER, text: "/new opsnix.biz.id 24h" });
+    await handlers.newMailbox(f.ctx);
+    expect(service.createdTtls).toEqual(["24h"]);
+    expect(service.createdDomainIds).toEqual([OPSNIX_ID]);
+  });
+
+  it("/new unknown.biz.id replies not-active and creates nothing", async () => {
+    const { handlers, service, rows } = makeHandlers();
+    const f = fakeCtx({ chatId: OWNER, text: "/new unknown.biz.id" });
+    await handlers.newMailbox(f.ctx);
+    expect(f.replies).toHaveLength(1);
+    expect(f.replies[0].text).toMatch(/belum aktif/);
+    expect(rows).toHaveLength(0);
+    expect(service.createdDomainIds).toEqual([]);
+  });
+});
+
+describe("/domains", () => {
+  it("lists the ACTIVE domains", async () => {
+    const { handlers } = makeHandlers();
+    const f = fakeCtx({ chatId: OWNER, text: "/domains" });
+    await handlers.listDomains(f.ctx);
+    expect(f.replies).toHaveLength(1);
+    expect(f.replies[0].text).toContain(DOMAIN);
+    expect(f.replies[0].text).toContain(OPSNIX);
+    expect(f.replies[0].text).toMatch(/\/new 1h opsnix\.biz\.id/);
   });
 });
 

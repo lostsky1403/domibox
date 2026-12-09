@@ -46,7 +46,7 @@ Health: `GET /health/live` (always 200 when the process is up),
 
 | Method | Path | Auth | Notes |
 | --- | --- | --- | --- |
-| `POST` | `/api/v1/mailboxes` | none (see Decision 5) | Body: `type` (temporary\|permanent, default temporary), `localPart?`, `ttl?` (`10m`\|`1h`\|`24h`\|`7d`, default `1h`) or `durationMinutes?`, `label?`, `domainId?` (must match the pilot domain). 201 returns the mailbox **plus its 32-char token, once**. |
+| `POST` | `/api/v1/mailboxes` | none (see Decision 5) | Body: `type` (temporary\|permanent, default temporary), `localPart?`, `ttl?` (`10m`\|`1h`\|`24h`\|`7d`, default `1h`) or `durationMinutes?`, `label?`, `domainId?` (UUID or domain name; default pilot `sintaksis.biz.id`; must be ACTIVE). 201 returns the mailbox **plus its 32-char token, once**. |
 | `GET` | `/api/v1/mailboxes/{id}` | none | Mailbox detail. `messageCount` is 0 until INB-001 (see below). |
 | `GET` | `/api/v1/mailboxes/{id}/messages?page=1&limit=20` | `X-Mailbox-Token` | Newest first. 401 bad token, 410 expired mailbox, 502 Stalwart failure. |
 
@@ -122,6 +122,19 @@ documents, not a ratified fact.
     `0002_bot.sql`) into `dist/db/`, and `docker-entrypoint.sh` runs
     `node dist/db/migrate.js` before the server (idempotent, safe on every
     start). Local dev still uses `npm run db:migrate`.
+11. **Multi-domain (DOM slice — opsnix prover, 9 Dec 2026):**
+    `MailboxService` resolves the domain per request from `domainId`
+    (UUID or domain name; default pilot `sintaksis.biz.id`), requires
+    `status = ACTIVE`, and caches Stalwart domain ids per domain name
+    (lazy map — one `x:Domain/query` per domain per process). The
+    pilot-only gate in `POST /api/v1/mailboxes` is removed. Bot
+    `/new [durasi] [domain]` takes order-free args and `/domains` lists
+    ACTIVE domains; `/new` without a domain still means the pilot. No
+    schema or compose change. Domain rows are registered by the
+    verification runbook only after live verification passes for that
+    domain — never by migration (an ACTIVE row ahead of proof would be
+    the same lie the MBX slice refused). Design doc:
+    `domibox-second-domain-design.md` (workspace, not in repo).
 
 ## Bot decisions (provisional — need owner ratification at merge)
 
@@ -245,7 +258,7 @@ npm run test:integration   # live only: DOMIBOX_LIVE_TESTS=1 + DATABASE_URL
                            # + STALWART_JMAP_URL + admin credentials
 ```
 
-Unit (80 tests, all green): local-part/TTL/token/UUIDv7 rules, JMAP strict
+Unit (94 tests, all green): local-part/TTL/token/UUIDv7 rules, JMAP strict
 validation with a mocked transport (every call id exactly once,
 method-name match, `type:"error"` fails, non-empty
 `notCreated`/`notUpdated`/`notDestroyed` fails, `Foo/get` accepts `list`
@@ -253,7 +266,13 @@ or `data`), error-envelope mapping (409/410/502), purge helpers, plus the
 bot slice (34 tests): allowlist parsing + unpaired /start reply + silent
 drop, command handlers with a fake ctx + stub service/JMAP (token-once +
 3 buttons, TTL handling, inbox max 5, ownership refusals, extend/delete,
-callbacks), notify hook (send-only-to-owners, 0 when unowned).
+callbacks), notify hook (send-only-to-owners, 0 when unowned), plus the
+DOM slice (14 tests): per-domain resolve in the service (UUID + name,
+unknown/non-ACTIVE/non-string domainId 400s, per-name Stalwart-id cache,
+`listActiveDomains` only-ACTIVE sorted) and bot domain args
+(`/new <domain>`, `/new 1h <domain>` either order, unknown domain refused,
+`/domains` list) — the service tests use a fake Drizzle-shaped db and a
+real JmapClient over a mocked transport.
 Integration (Supertest, live-gated, each test destroys its Stalwart
 account ownership-guarded and deletes its DB row): mailbox create
 (random/custom/permanent), 409 conflict, 400s, 404, message list (empty
