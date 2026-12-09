@@ -2,7 +2,8 @@
  * Mailbox service — MBX-001 (create) + detail read.
  *
  * Creation order (compensating actions, no orphans):
- *  1. Validate input; resolve the pilot domain row (must be ACTIVE in DB).
+ *  1. Validate input; resolve the requested domain row (must be ACTIVE in
+ *     DB; the request may name a domainId, otherwise the pilot default).
  *  2. Check the address does not already exist (409 ERR_MAILBOX_CONFLICT).
  *  3. Create the dedicated Stalwart account (x:Account/set, readback-verified).
  *  4. Insert the DB row. If the insert fails (e.g. a concurrent create won
@@ -81,11 +82,15 @@ export interface CreatedMailbox {
 export interface MailboxServiceDeps {
   db: Database;
   jmap: JmapClient;
-  /** Pilot domain name, e.g. sintaksis.biz.id */
+  /** Default (pilot) domain name, e.g. sintaksis.biz.id — used when the
+   *  request names no domain. NOT the only domain served (DOM slice). */
   domainName: string;
-  /** Optional pre-resolved Stalwart domain id; resolved via x:Domain/query otherwise. */
+  /** Optional pre-resolved Stalwart domain id for the DEFAULT domain;
+   *  resolved via x:Domain/query otherwise. Other domains resolve lazily. */
   stalwartDomainId?: string | null;
 }
+
+export type DomainRow = typeof domains.$inferSelect;
 
 export function serializeMailbox(row: MailboxRow, now: Date = new Date()): MailboxDetail {
   const expired =
@@ -112,26 +117,102 @@ export class MailboxService {
   private readonly db: Database;
   private readonly jmap: JmapClient;
   private readonly domainName: string;
-  private stalwartDomainId: string | null;
+  /** Stalwart domain ids, cached lazily per domain name (DOM slice). */
+  private readonly stalwartDomainIds = new Map<string, string>();
 
   constructor(deps: MailboxServiceDeps) {
     this.db = deps.db;
     this.jmap = deps.jmap;
     this.domainName = deps.domainName;
-    this.stalwartDomainId = deps.stalwartDomainId ?? null;
+    if (deps.stalwartDomainId) this.stalwartDomainIds.set(deps.domainName, deps.stalwartDomainId);
   }
 
-  private async getStalwartDomainId(): Promise<string> {
-    if (this.stalwartDomainId) return this.stalwartDomainId;
+  private async getStalwartDomainId(domainName: string): Promise<string> {
+    const cached = this.stalwartDomainIds.get(domainName);
+    if (cached) return cached;
     try {
-      this.stalwartDomainId = await resolveDomainId(this.jmap, this.domainName);
-      return this.stalwartDomainId;
+      const resolved = await resolveDomainId(this.jmap, domainName);
+      this.stalwartDomainIds.set(domainName, resolved);
+      return resolved;
     } catch (err) {
       if (err instanceof JmapError || err instanceof StalwartError) {
-        throw stalwartError(`Could not resolve Stalwart domain ${this.domainName}: ${err.message}`);
+        throw stalwartError(`Could not resolve Stalwart domain ${domainName}: ${err.message}`);
       }
       throw err;
     }
+  }
+
+  /** ACTIVE domains, by name — used by the bot (/domains + /new domain arg). */
+  async listActiveDomains(): Promise<Array<{ id: string; name: string }>> {
+    const rows = await this.db
+      .select({ id: domains.id, name: domains.name })
+      .from(domains)
+      .where(eq(domains.status, "ACTIVE"))
+      .orderBy(domains.name);
+    return rows;
+  }
+
+  /**
+   * Resolve the domain a create request names: a UUID looks the row up by
+   * id, any other non-empty string by name; no domainId means the default
+   * pilot domain. A requested domain that is unknown or not ACTIVE is the
+   * caller's fault (400); the same failure on the default domain is a
+   * server misconfiguration (500 ERR_DOMAIN_NOT_CONFIGURED).
+   */
+  private async resolveDomain(domainId: unknown): Promise<DomainRow> {
+    const isDefault = domainId === undefined || domainId === null;
+    let rows: DomainRow[];
+    if (isDefault) {
+      rows = await this.db
+        .select()
+        .from(domains)
+        .where(eq(domains.name, this.domainName))
+        .limit(1);
+    } else if (typeof domainId === "string" && isUuid(domainId)) {
+      rows = await this.db
+        .select()
+        .from(domains)
+        .where(eq(domains.id, domainId))
+        .limit(1);
+    } else if (typeof domainId === "string" && domainId.length > 0) {
+      rows = await this.db
+        .select()
+        .from(domains)
+        .where(eq(domains.name, domainId))
+        .limit(1);
+    } else {
+      throw new ApiError(
+        400,
+        "ERR_VALIDATION",
+        "domainId must be a domain id (UUID) or a domain name",
+      );
+    }
+    const domain = rows[0];
+    if (!domain) {
+      if (isDefault) {
+        throw new ApiError(
+          500,
+          "ERR_DOMAIN_NOT_CONFIGURED",
+          `Pilot domain ${this.domainName} is not seeded in the database (run migration 0001)`,
+        );
+      }
+      throw new ApiError(400, "ERR_VALIDATION", `Unknown domain: ${String(domainId)}`);
+    }
+    if (domain.status !== "ACTIVE") {
+      if (isDefault) {
+        throw new ApiError(
+          500,
+          "ERR_DOMAIN_NOT_CONFIGURED",
+          `Pilot domain ${this.domainName} is not ACTIVE (status: ${domain.status})`,
+        );
+      }
+      throw new ApiError(
+        400,
+        "ERR_VALIDATION",
+        `Domain ${domain.name} is not ACTIVE (status: ${domain.status})`,
+      );
+    }
+    return domain;
   }
 
   async create(input: CreateMailboxInput): Promise<CreatedMailbox> {
@@ -153,38 +234,12 @@ export class MailboxService {
       throw new ApiError(400, "ERR_VALIDATION", "label must be at most 255 characters");
     }
 
-    // Domain: the request may name a domainId, but this slice serves only the
-    // seeded pilot domain. Any other domainId is rejected until domain
-    // management (DOM-*) lands.
-    const domainRows = await this.db
-      .select()
-      .from(domains)
-      .where(eq(domains.name, this.domainName))
-      .limit(1);
-    const domain = domainRows[0];
-    if (!domain) {
-      throw new ApiError(
-        500,
-        "ERR_DOMAIN_NOT_CONFIGURED",
-        `Pilot domain ${this.domainName} is not seeded in the database (run migration 0001)`,
-      );
-    }
-    if (input.domainId !== undefined && input.domainId !== null && input.domainId !== domain.id) {
-      throw new ApiError(
-        400,
-        "ERR_VALIDATION",
-        "Only the pilot domain is served by this slice; domainId must match it",
-      );
-    }
-    if (domain.status !== "ACTIVE") {
-      throw new ApiError(
-        500,
-        "ERR_DOMAIN_NOT_CONFIGURED",
-        `Pilot domain ${this.domainName} is not ACTIVE (status: ${domain.status})`,
-      );
-    }
+    // Domain: resolve the requested domain (by id or by name), or the
+    // default pilot domain when the request names none. Any ACTIVE domain
+    // in the DB is servable — the pilot-only gate is gone (DOM slice).
+    const domain = await this.resolveDomain(input.domainId);
 
-    const address = `${localPart}@${this.domainName}`;
+    const address = `${localPart}@${domain.name}`;
     const existing = await this.db
       .select({ id: mailboxes.id })
       .from(mailboxes)
@@ -202,9 +257,9 @@ export class MailboxService {
     // 1) Stalwart account first (external system of record for delivery).
     let stalwartAccountId: string;
     try {
-      const stalwartDomainId = await this.getStalwartDomainId();
+      const stalwartDomainId = await this.getStalwartDomainId(domain.name);
       stalwartAccountId = await createMailboxAccount(this.jmap, {
-        domainName: this.domainName,
+        domainName: domain.name,
         domainId: stalwartDomainId,
         localPart,
         password: stalwartPassword,

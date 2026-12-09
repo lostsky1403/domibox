@@ -146,7 +146,8 @@ const HELP = [
   "Halo — DomiBox sudah dipasangkan untuk chat ini.",
   "",
   "Perintah:",
-  "/new [durasi] — buat mailbox sementara (durasi: 10m, 1h, 24h, 7d; default 1h)",
+  "/new [durasi] [domain] — buat mailbox sementara (durasi: 10m, 1h, 24h, 7d; default 1h; domain default sintaksis.biz.id)",
+  "/domains — daftar domain aktif",
   "/inbox [id] — 5 pesan terbaru (default: mailbox terbaru)",
   "/list — mailbox kamu + sisa waktu",
   "/status — kesehatan API",
@@ -164,18 +165,41 @@ export function createCommandHandlers(deps: BotCommandDeps) {
   async function newMailbox(ctx: Context): Promise<void> {
     const chatId = chatIdOf(ctx);
     if (chatId === undefined) return;
-    const [durasi] = commandArgs(ctx);
+    // Args are order-free: a TTL label (10m/1h/24h/7d) and/or a domain
+    // name (contains a dot) — "/new 1h opsnix.biz.id" and
+    // "/new opsnix.biz.id 24h" mean the same. Anything else is fed to
+    // resolveTtl so the user gets the familiar "ttl must be one of"
+    // error (e.g. /new 99x).
+    const TTL_LABELS = new Set(["10m", "1h", "24h", "7d"]);
+    let ttlArg: string | undefined;
+    let domainArg: string | undefined;
+    let otherArg: string | undefined;
+    for (const arg of commandArgs(ctx)) {
+      if (ttlArg === undefined && TTL_LABELS.has(arg)) ttlArg = arg;
+      else if (domainArg === undefined && arg.includes(".")) domainArg = arg;
+      else if (otherArg === undefined) otherArg = arg;
+    }
     let ttl: ReturnType<typeof resolveTtl>["ttl"];
     try {
       // resolveTtl returns the canonical TTL label; pass it back so the
       // service validates the same value (default 1h when no arg given).
-      ({ ttl } = resolveTtl({ ttl: durasi }));
+      ({ ttl } = resolveTtl({ ttl: otherArg ?? ttlArg }));
     } catch (err) {
       await replyError(ctx, err);
       return;
     }
+    let domainId: string | undefined;
+    if (domainArg !== undefined) {
+      const actives = await service.listActiveDomains();
+      const match = actives.find((d) => d.name === domainArg);
+      if (!match) {
+        await ctx.reply(`Domain ${domainArg} belum aktif di DomiBox.`);
+        return;
+      }
+      domainId = match.id;
+    }
     try {
-      const { detail, token } = await service.create({ type: "temporary", ttl });
+      const { detail, token } = await service.create({ type: "temporary", ttl, domainId });
       await store.link(chatId, detail.id, detail.address);
       const text = [
         "Mailbox baru dibuat.",
@@ -293,6 +317,20 @@ export function createCommandHandlers(deps: BotCommandDeps) {
     await ctx.reply(lines.join("\n"), { reply_markup: keyboard });
   }
 
+  async function listDomains(ctx: Context): Promise<void> {
+    const chatId = chatIdOf(ctx);
+    if (chatId === undefined) return;
+    const actives = await service.listActiveDomains();
+    if (actives.length === 0) {
+      await ctx.reply("Belum ada domain aktif di DomiBox.");
+      return;
+    }
+    const lines = ["Domain aktif di DomiBox:", ""];
+    for (const d of actives) lines.push(`• ${d.name}`);
+    lines.push("", "Pakai: /new [durasi] [domain] — contoh: /new 1h opsnix.biz.id");
+    await ctx.reply(lines.join("\n"));
+  }
+
   async function status(ctx: Context): Promise<void> {
     const chatId = chatIdOf(ctx);
     if (chatId === undefined) return;
@@ -401,5 +439,5 @@ export function createCommandHandlers(deps: BotCommandDeps) {
     }
   }
 
-  return { start, newMailbox, inbox, list, status, extend, deleteMailbox, onCallback };
+  return { start, newMailbox, inbox, list, listDomains, status, extend, deleteMailbox, onCallback };
 }
