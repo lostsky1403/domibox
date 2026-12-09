@@ -43,6 +43,7 @@ import {
   isUuid,
   randomLocalPart,
   resolveTtl,
+  TTL_MINUTES,
   uuidv7,
   validateLocalPart,
   verifyToken,
@@ -279,6 +280,62 @@ export class MailboxService {
     }
     if (row.status === "EXPIRED") throw expiredError();
     return row;
+  }
+
+  /**
+   * Extend a temporary mailbox (BOT slice, in-process only — no HTTP route
+   * yet; WEB adds the routes later). New expiry = now + minutes.
+   * 404 unknown/deleted, 410 already expired, 400 permanent or bad TTL.
+   */
+  async extend(id: string, minutes: number, now: Date = new Date()): Promise<MailboxDetail> {
+    const row = await this.getById(id);
+    if (row.type !== "temporary") {
+      throw new ApiError(400, "ERR_VALIDATION", "permanent mailboxes do not expire");
+    }
+    if (!TTL_MINUTES.has(minutes)) {
+      throw new ApiError(400, "ERR_VALIDATION", "duration must be one of: 10, 60, 1440, 10080 minutes");
+    }
+    if (
+      row.status === "EXPIRED" ||
+      (row.status === "ACTIVE" && row.expiresAt !== null && row.expiresAt.getTime() <= now.getTime())
+    ) {
+      throw expiredError();
+    }
+    const expiresAt = computeExpiresAt(now, minutes);
+    await this.db
+      .update(mailboxes)
+      .set({ expiresAt, durationMinutes: minutes, updatedAt: now })
+      .where(eq(mailboxes.id, id));
+    const updated = await this.getById(id);
+    return serializeMailbox(updated, now);
+  }
+
+  /**
+   * Delete now (BOT slice, in-process only). Destroys the Stalwart account
+   * (ownership-guarded by local part) then marks the row DELETED; the
+   * purge worker purges it after grace, same as any expired mailbox.
+   * 404 unknown/already deleted. If the Stalwart destroy fails the row is
+   * left ACTIVE so the operator (or the next purge sweep) can retry — the
+   * mailbox must not look deleted while its account still receives mail.
+   */
+  async deleteMailbox(id: string, now: Date = new Date()): Promise<MailboxDetail> {
+    const row = await this.getById(id);
+    try {
+      await destroyMailboxAccount(this.jmap, row.stalwartAccountId, row.localPart);
+    } catch (err) {
+      if (err instanceof JmapError || err instanceof StalwartError) {
+        throw stalwartError(`Stalwart account destroy failed: ${err.message}`);
+      }
+      throw err;
+    }
+    await this.db
+      .update(mailboxes)
+      .set({ status: "DELETED", updatedAt: now })
+      .where(eq(mailboxes.id, id));
+    const updated = await this.db.select().from(mailboxes).where(eq(mailboxes.id, id)).limit(1);
+    const deleted = updated[0];
+    if (!deleted) throw new ApiError(500, "ERR_INTERNAL", "Mailbox row vanished after delete");
+    return serializeMailbox(deleted, now);
   }
 }
 

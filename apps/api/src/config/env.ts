@@ -19,6 +19,12 @@ export interface AppEnv {
   logLevel: string;
   purgeIntervalMs: number;
   purgeGraceMs: number;
+  /** Telegram bot token. Optional for the API process; the bot entrypoint
+   *  (src/bot/main.ts) requires it and fails fast without it. */
+  telegramBotToken: string | null;
+  /** Telegram chat ids allowed to use the bot (BOT-001/SEC-006 allowlist).
+   *  Empty = nobody is paired yet; see src/bot/allowlist.ts. */
+  telegramOwnerChatIds: number[];
 }
 
 function read(source: NodeJS.ProcessEnv, key: string, fallback?: string): string {
@@ -53,5 +59,29 @@ export function loadEnv(source: NodeJS.ProcessEnv = process.env): AppEnv {
     logLevel: read(source, "LOG_LEVEL", "info"),
     purgeIntervalMs: readInt(source, "PURGE_INTERVAL_MS", 60_000),
     purgeGraceMs: readInt(source, "PURGE_GRACE_MS", 0),
+    telegramBotToken:
+      source.TELEGRAM_BOT_TOKEN && source.TELEGRAM_BOT_TOKEN !== ""
+        ? source.TELEGRAM_BOT_TOKEN
+        : null,
+    telegramOwnerChatIds: parseOwnerChatIds(source.TELEGRAM_OWNER_CHAT_IDS),
   };
+}
+
+/**
+ * Parse TELEGRAM_OWNER_CHAT_IDS: comma-separated Telegram chat ids.
+ * Empty/missing = nobody paired yet. Whitespace is ignored; a
+ * non-numeric entry fails fast — a typo in the allowlist must be loud
+ * at startup, not a silent nobody-can-use-the-bot.
+ */
+export function parseOwnerChatIds(raw: string | undefined): number[] {
+  if (raw === undefined || raw.trim() === "") return [];
+  return raw.split(",").map((part) => {
+    const trimmed = part.trim();
+    if (trimmed === "") throw new Error("TELEGRAM_OWNER_CHAT_IDS has an empty entry");
+    const n = Number(trimmed);
+    if (!Number.isInteger(n)) {
+      throw new Error(`TELEGRAM_OWNER_CHAT_IDS has a non-numeric entry: ${trimmed}`);
+    }
+    return n;
+  });
 }
